@@ -123,7 +123,6 @@ public static class Categories
                 Sub("forcoziness", "Уют"),
                 Sub("forcleanup", "Для уборки"),
                 Sub("forflowers", "Для цветов"),
-                Sub("fordevices", "Для техники"),
                 Sub("renovation", "Ремонт"),
                 Sub("textile", "Текстиль"),
                 Sub("cancellior", "Канцтовары"));
@@ -140,8 +139,10 @@ public static class Categories
         public static readonly Category Psycologist = Cat("Psycologist", "Психолог");
         public static readonly Category Devices = Cat("Devices", "Техника", null, 
             Sub("accessories", "Аксессуары"), 
+            Sub("battery", "Батарейки"), 
             Sub("gadget", "Устройство"),
             Sub("renovation", "Ремонт"));
+        
         public static readonly Category Cigarettes = Cat("Cigarettes", "Сигареты");
 
         public static readonly Category Education = Cat("Education", "Образование", null,
