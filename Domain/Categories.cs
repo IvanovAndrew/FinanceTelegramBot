@@ -112,7 +112,8 @@ public static class Categories
             Sub("chess", "Шахматы"),
             Sub("books", "Книги"),
             Sub("crosswords", "Кроссворды"),
-            Sub("boardgame", "Настольные игры"));
+            Sub("boardgame", "Настольные игры"),
+            Sub("manicure", "Маникюр"));
     
         public static readonly Category ForHouse = Cat("ForHouse", "Товары в дом", null,
                 Sub("fortoilet", "Для туалета"),
@@ -137,7 +138,10 @@ public static class Categories
             
         public static readonly Category Bank = Cat("Bank", "Банк");
         public static readonly Category Psycologist = Cat("Psycologist", "Психолог");
-        public static readonly Category Devices = Cat("Devices", "Техника");
+        public static readonly Category Devices = Cat("Devices", "Техника", null, 
+            Sub("accessories", "Аксессуары"), 
+            Sub("gadget", "Устройство"),
+            Sub("renovation", "Ремонт"));
         public static readonly Category Cigarettes = Cat("Cigarettes", "Сигареты");
 
         public static readonly Category Education = Cat("Education", "Образование", null,
@@ -167,6 +171,7 @@ public static class Categories
             Sub("hotel", "Отель"),
             Sub("insurance", "Страховка"), 
             Sub("visa", "Виза"), 
+            Sub("transport", "Транспорт"), 
             Sub("rouming", "Роуминг"), 
             Sub("accessories", "Аксессуары")
             );
