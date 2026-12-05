@@ -10,3 +10,4 @@ publish/
 TelegramFinanceBot.sln.DotSettings.user
 
 .vs/*
+ExpenseSync/servicekey.json
