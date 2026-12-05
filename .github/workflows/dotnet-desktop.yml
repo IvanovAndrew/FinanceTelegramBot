@@ -81,8 +81,8 @@ jobs:
     - name: Build TelegramBot project
       run: dotnet build BotController/BotController.csproj
 
-    # Run Build GoogleSpreadsheet project
-    - name: Build GoogleSpreadsheet project
+    # Run Build ExpenseSyncService project
+    - name: Build ExpenseSyncService project
       run: dotnet build ExpenseSyncService.AzureFunction/ExpenseSyncService.AzureFunction.csproj
 
     # Execute all unit tests in the solution
