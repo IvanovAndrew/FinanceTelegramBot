@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoogleSheetWriter", "GoogleSheetWriter\GoogleSheetWriter.csproj", "{21ECA74E-3E64-4559-99DD-3E1E263F0BA0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExpenseSync", "ExpenseSync\ExpenseSync.csproj", "{21ECA74E-3E64-4559-99DD-3E1E263F0BA0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{526858F8-36BF-40FF-AF5F-E173F8021A3C}"
 EndProject
@@ -10,11 +10,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastru
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.Bot.Test", "Application.Bot.Test\Application.Bot.Test.csproj", "{1214765B-E6D7-4CB5-BB74-60F16D5BB4F4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoogleSpreadsheet.AzureFunction", "GoogleSpreadsheet.AzureFunction\GoogleSpreadsheet.AzureFunction.csproj", "{3A391108-A3F4-4742-9594-24C5BC9C15F8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExpenseSyncService.AzureFunction", "ExpenseSyncService.AzureFunction\ExpenseSyncService.AzureFunction.csproj", "{3A391108-A3F4-4742-9594-24C5BC9C15F8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.Core", "Application.Core\Application.Core.csproj", "{DDA3CB1D-973E-40DD-B641-CC01339099FD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GoogleSheetWriter.Test", "GoogleSheetWriter.Test\GoogleSheetWriter.Test.csproj", "{5B96BD9D-C0BE-449D-87A9-646E5ED6A490}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ExpenseSync.Test", "ExpenseSync.Test\ExpenseSync.Test.csproj", "{5B96BD9D-C0BE-449D-87A9-646E5ED6A490}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain.Test", "Domain.Test\Domain.Test.csproj", "{6A116C60-A95F-45A6-86FE-AE7604E67B4E}"
 EndProject
@@ -27,6 +27,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.Api", "Application.Api\Application.Api.csproj", "{9A7984B4-5218-41FB-A686-775BDCE269DC}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.Core.Test", "Application.Core.Test\Application.Core.Test.csproj", "{6461A36E-7983-4650-B253-41532CF25A2F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceScheduleTask", "FinanceScheduleTask\FinanceScheduleTask.csproj", "{6906D399-6802-40E1-8EFD-A11958587C31}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -94,5 +96,9 @@ Global
 		{6461A36E-7983-4650-B253-41532CF25A2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6461A36E-7983-4650-B253-41532CF25A2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6461A36E-7983-4650-B253-41532CF25A2F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6906D399-6802-40E1-8EFD-A11958587C31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6906D399-6802-40E1-8EFD-A11958587C31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6906D399-6802-40E1-8EFD-A11958587C31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6906D399-6802-40E1-8EFD-A11958587C31}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
