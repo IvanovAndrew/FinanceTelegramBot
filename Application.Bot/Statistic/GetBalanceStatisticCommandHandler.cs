@@ -31,6 +31,7 @@ public class GetBalanceStatisticCommandHandler(
                 FutureExpenses = result.FutureExpenses,
                 Saldo = result.Saldo,
                 DailyBudget = result.DailyBudget,
+                TodayOutcome = result.TodayOutcome,
                 MonthRange = result.MonthRange,
                 PeriodLeft = result.PeriodLeft,
             }, cancellationToken);

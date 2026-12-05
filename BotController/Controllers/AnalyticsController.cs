@@ -35,11 +35,12 @@ public class AnalyticsController : ControllerBase
         {
             Currency = summary.Currency.Name,
             DailyBudgetLimit = summary.DailyBudget.Amount,
+            TodayOutcome = summary.TodayOutcome.Amount,
             DaysUntilPayday = summary.PeriodLeft.DaysRemaining,
             FutureExpenses = summary.FutureExpenses.Select(FutureExpenseMapper.ToDto).ToList(),
             FutureExpensesTotal = summary.FutureExpensesSum.Amount,
-            Payday = summary.PeriodLeft.End.ToDateTime(new TimeOnly(0, 0)),
-            StartPeriod = (summary.PeriodLeft.IncludeStart? summary.PeriodLeft.Start : summary.PeriodLeft.Start.AddDays(1)).ToDateTime(new TimeOnly(0, 0)),
+            Payday = summary.PeriodLeft.End,
+            StartPeriod = summary.PeriodLeft.IncludeStart? summary.PeriodLeft.Start : summary.PeriodLeft.Start.AddDays(1),
             
             TotalIncome = summary.MonthBalances.Sum(x => x.Balance.Income.Amount),
             TotalOutcome = summary.MonthBalances.Sum(x => x.Balance.Outcome.Amount),

@@ -20,14 +20,16 @@ public class BalanceDTO
     
     
     [DataMember]
-    public DateTime StartPeriod { get; set; }
+    public DateOnly StartPeriod { get; set; }
     [DataMember]
-    public DateTime Payday { get; set; }
+    public DateOnly Payday { get; set; }
     [DataMember]
     public int DaysUntilPayday { get; set; }
     
     [DataMember]
     public decimal DailyBudgetLimit { get; set; }
+    [DataMember]
+    public decimal TodayOutcome { get; set; }
     [DataMember]
     public string Currency { get; set; }
 }
@@ -40,6 +42,8 @@ public class FutureExpenseDTO
     public string Subcategory { get; set; }
     public string? Shop { get; set; }
     
+    public DateOnly Start { get; set; }
+    public DateOnly End { get; set; }
     public decimal Amount { get; set; }
     public string Currency { get; set; }
 }
