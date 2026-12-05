@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "ScheduleTask": {
+      "commandName": "Project",
+      "commandLineArgs": "--port 7229",
+      "launchBrowser": false
+    }
+  }
+}
