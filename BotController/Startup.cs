@@ -7,9 +7,11 @@ using Application.Core.Services;
 using Domain;
 using Domain.Services;
 using Infrastructure;
+using Infrastructure.ExpenseSync;
 using Infrastructure.Fns;
 using Infrastructure.GoogleSpreadsheet;
 using Infrastructure.HealthChecks;
+using Infrastructure.QRDecoder;
 using Infrastructure.Telegram;
 using Infrastructure.YerevanCity;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -21,15 +23,8 @@ using Telegram.Bot;
 
 namespace TelegramBot
 {
-    public class Startup
+    public class Startup(IConfiguration configuration)
     {
-        private readonly IConfiguration _configuration;
-
-        public Startup(IConfiguration configuration)
-        {
-            _configuration = configuration;
-        }
-
         public void ConfigureServices(IServiceCollection services)
         {
             var builder = services.AddControllers();
@@ -72,7 +67,7 @@ namespace TelegramBot
 
             services.AddSingleton<IFnsReceiptProvider, FnsReceiptProvider>();
 
-            services.Configure<SalarySettings>(_configuration.GetSection("SalarySettings"));
+            services.Configure<SalarySettings>(configuration.GetSection("SalarySettings"));
             services.AddSingleton<ISalaryDayService, SalaryDayService>();
             services.AddSingleton<ISalaryScheduleProvider, SalaryScheduleProvider>();
             services.AddSingleton<ISpendingDayPolicy, SpendingDayPolicy>();
@@ -94,11 +89,30 @@ namespace TelegramBot
                     PooledConnectionLifetime = TimeSpan.FromMinutes(2),
                     PooledConnectionIdleTimeout = TimeSpan.FromMinutes(1)
                 });
+            
+            services.AddRefitClient<IMoneyTransferSyncApi>()
+                .ConfigureHttpClient(c =>
+                {
+                    c.BaseAddress = new Uri(Environment.GetEnvironmentVariable("GOOGLESPREADSHEET_URL"));
+                    c.Timeout = TimeSpan.FromMinutes(2);
+                })
+                .AddHttpMessageHandler<RefitMessageHandler>()
+                .AddTransientHttpErrorPolicy(policy => policy
+                    .WaitAndRetryAsync(3, retryAttempt => TimeSpan.FromMilliseconds(200 * Math.Pow(2, retryAttempt))))
+                .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+                {
+                    PooledConnectionLifetime = TimeSpan.FromMinutes(2),
+                    PooledConnectionIdleTimeout = TimeSpan.FromMinutes(1)
+                });
+
+            services.AddScoped<IMoneyTransferSync, MoneyTransferSync>();
+
 
             services.AddSingleton<IGoogleSpreadsheetService, GoogleSpreadsheetService>();
             services.AddSingleton<IRecurringExpenseDefinitionsRepository, RecurringExpenseDefinitionsRepository>();
 
             services.AddSingleton<IPictureGenerator, ScottPlotPictureGenerator>();
+            services.AddSingleton<IQRCodeDecoder, QRCodeDecoder>();
 
             // Register the core service
             services.AddSingleton<FinanceRepository>();
@@ -148,6 +162,7 @@ namespace TelegramBot
 
             services.AddScoped<IAuthenticationService, AuthenticationService>();
             services.AddScoped<IAdminNotificationService, AdminNotificationService>();
+            
             services.AddScoped<BotEngine>();
 
             services.AddSwaggerGen(c =>
