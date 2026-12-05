@@ -25,15 +25,17 @@ public class FnsShopNameResolver : IFnsShopNameResolver
         {"РВБ", "Wildberries"},
         {"ТК Прогресс", "Семишагофф"},
         {"ПЕРЕКРЕСТОК", "Перекрёсток"},
-        {"Калуга Лариса Владимировна", "handywatercolor"},
-        {"Садовникова Лариса Михайловна", "Paris Nail"},
-        {"Дорин Григорий Григорьевич", "Магазин художественных товаров"},
     };
 
     public Shop? Resolve(FnsCheckInfo checkInfo)
     {
+        if (IsIndividualEntrepreneur(checkInfo.User))
+        {
+            return Shop.Create(CleanName(checkInfo.RetailPlace));
+        }
+        
         string mainString = checkInfo.User;
-
+        
         foreach (KeyValuePair<string, string> nameReplacement in _shopNameReplacements)
         {
             if (checkInfo.RetailPlace.Contains(nameReplacement.Key, StringComparison.InvariantCultureIgnoreCase))
@@ -44,6 +46,33 @@ public class FnsShopNameResolver : IFnsShopNameResolver
         }        
 
         return Shop.Create(CleanName(mainString));
+    }
+    
+    private bool IsIndividualEntrepreneur(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return false;
+
+        if (s.Contains("ИП", StringComparison.InvariantCultureIgnoreCase) ||
+            s.Contains("индивидуальный предприниматель", StringComparison.InvariantCultureIgnoreCase))
+        {
+            return true;
+        }
+        
+        // if it contains a name in the format "Lastname Firstname Patronymic" or "Firstname Lastname", we can assume it's an individual entrepreneur
+        var nameParts = s.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (nameParts.Length == 3)
+        {
+            var patronymic = nameParts[2];
+            if (patronymic.EndsWith("вич", StringComparison.InvariantCultureIgnoreCase) || 
+                patronymic.EndsWith("вна", StringComparison.InvariantCultureIgnoreCase) ||
+                patronymic.Equals("Ильич", StringComparison.InvariantCultureIgnoreCase) ||
+                patronymic.Equals("Ильинична", StringComparison.InvariantCultureIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private string? CleanName(string s)

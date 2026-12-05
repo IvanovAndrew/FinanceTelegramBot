@@ -32,6 +32,19 @@ public class FnsShopNameResolverTest
         Assert.Equal("Аэрофлот", shop?.Name);
     }
 
+    [Theory]
+    [InlineData("ИП Иванов Иван Иванович", "Магазин")]
+    [InlineData("Иванов Иван Иванович", "Магазин")]
+    [InlineData("Иванова Иванка Ивановна", "Магазин")]
+    [InlineData("Ильин Илья Ильич", "Магазин")]
+    [InlineData("Ильина Ирина Ильинична", "Магазин")]
+    public void Use_RetailPlace_When_User_Is_An_Individual_Entrepreneur(string userName, string retailPlace)
+    {
+        var shop = GetShopName(userName, retailPlace);
+        
+        Assert.Equal(retailPlace, shop?.Name);
+    }
+
     private Shop? GetShopName(string user, string retailPlace)
     {
         var fnsCheckInfo = new FnsCheckInfo(){User = user, RetailPlace = retailPlace};
