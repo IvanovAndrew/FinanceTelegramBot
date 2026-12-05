@@ -31,19 +31,23 @@ EXPOSE 8080
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-# Copy only .csproj to cache restore
-COPY */*.csproj ./
-RUN dotnet restore "BotController.csproj" -r linux-x64
-
-# Copy the rest of the source code
+# Copy the whole source tree (make sure .dockerignore excludes **/bin and **/obj)
 COPY . .
 
 # --- Publish ---
 FROM build AS publish
 WORKDIR "/src/BotController"
-RUN dotnet publish "BotController.csproj" -c Release -o /app/publish \
-    -r linux-x64 --self-contained false \
-    -p:PublishReadyToRun=true -p:UseAppHost=false
+
+# Restore (with retries, NuGet cache kept between builds) + publish in one step.
+# R2R flag is passed to restore too, so the runtime/crossgen packs are downloaded here
+# and publish can run with --no-restore.
+RUN --mount=type=cache,target=/root/.nuget/packages \
+    n=0; until dotnet restore "BotController.csproj" -r linux-x64 -p:PublishReadyToRun=true --disable-parallel; do \
+        n=$((n+1)); [ "$n" -ge 5 ] && exit 1; echo "restore failed, retry $n"; sleep 10; \
+    done \
+    && dotnet publish "BotController.csproj" -c Release -o /app/publish \
+        -r linux-x64 --self-contained false \
+        -p:PublishReadyToRun=true -p:UseAppHost=false --no-restore
 
 # --- Final lite image ---
 FROM base AS final
