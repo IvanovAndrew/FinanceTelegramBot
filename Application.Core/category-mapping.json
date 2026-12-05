@@ -10,7 +10,8 @@
         "clothes": [
           "Hangers",
           "Linens",
-          "Pillows"
+          "Pillows",
+          "Women's tights"
         ]
       },
       "Food": {
@@ -56,6 +57,7 @@
           "Eggs 15pcs",
           "Eggs 20pcs",
           "Eggs 30pcs",
+          "Fermented milk product",
           "Feta,brined, bryndza, mozzarella cheeses",
           "French bread",
           "Fresh chicken",
@@ -94,6 +96,7 @@
           "Processed and cottage cheeses",
           "Rice",
           "Salads",
+          "Salt",
           "Sauces for meat and fish",
           "Sauces for salads",
           "Sauces for sushi and Asian cuisine",
@@ -105,7 +108,9 @@
           "Sugar",
           "Tea leaf",
           "Tea similar drinks",
+          "Test goods",
           "Tomato sauces",
+          "Tomatoes",
           "Vegetable caviar",
           "Yeast"
         ],
@@ -133,6 +138,7 @@
           "Curd products",
           "Dragee",
           "Dried fruits",
+          "Drinking yogurt",
           "Dry cookies",
           "Flakes",
           "Flour chips",
@@ -187,13 +193,18 @@
         ],
         "forwashing": [
           "Capsules",
-          "Drying goods"
+          "Drying goods",
+          "Gloves",
+          "Mops and brushes",
+          "Paper towels",
+          "Rags"
         ],
         "fordevices": [
           "Batteries",
           "Bulbs"
         ],
         "fortoilet": [
+          "Bath supplies",
           "Bath towel",
           "Toilet paper"
         ],
@@ -209,11 +220,18 @@
           "Pens",
           "Staplers, brackets"
         ],
+        "forcoziness": [
+          "Candles and cake decorations",
+          "Magnets"
+        ],
         "packages": [
           "Bag-packages",
           "Baskets and garbage bags",
           "Gift bags",
           "Plastic packets"
+        ],
+        "renovation": [
+          "Glue, duct tape and scotch tape"
         ]
       },
       "Hygiene": {
@@ -221,22 +239,21 @@
           "Cotton pads",
           "Daily pads",
           "Hygiene pads",
+          "Liquid soap",
           "Mouthwash",
           "Toothbrush",
           "Toothpaste",
-          "Wet wipes"
+          "Wet wipes",
+          "Women's shower gel"
         ]
       },
-      "Other": {
-        "": [
-          "Test goods"
-        ]
-      },
-      "Pets": {
-        "stray": [
+      "Stray": {
+        "cats": [
           "Dry cat food",
+          "Wet cat food"
+        ],
+        "dogs": [
           "Dry dog food",
-          "Wet cat food",
           "Wet dog food"
         ]
       }
@@ -267,7 +284,8 @@
           "04640200464545"
         ], 
         "icecream": [
-          "04620032655021"
+          "04620032655021",
+          "04620032655069"
         ],
         "products": [
           "04600605026533",
@@ -314,7 +332,9 @@
         ],
         "snacks": [
           "04600493559007",
+          "04600493860103",
           "04602014021772",
+          "04606779910708",
           "04607065607999",
           "04620032654604",
           "04640001734236",
@@ -356,8 +376,8 @@
           "08714100917633"
         ]
       },
-      "Pets": {
-        "stray": [
+      "Stray": {
+        "cats": [
           "04660085510045",
           "04660085513985",
           "04660085514142",
