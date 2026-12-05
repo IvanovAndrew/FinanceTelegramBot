@@ -93,7 +93,7 @@ public class ScottPlotPictureGenerator : IPictureGenerator
     {
         double step = CalculateStepSize(data);
         
-        // ScottPlot работает с DateTime
+        // ScottPlot works with DateTime
         double[] dates = data.Select(d => d.Month.ToDateTime().ToOADate()).ToArray();
         double[] incomes = data.Select(d => (double) d.Balance.Income.Amount).ToArray();
         double[] outcomes = data.Select(d => (double) d.Balance.Outcome.Amount).ToArray();
