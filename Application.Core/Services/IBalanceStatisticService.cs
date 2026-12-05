@@ -18,6 +18,7 @@ public sealed class BalanceStatisticResult(
     Money futureExpensesSum,
     IReadOnlyCollection<MissingRecurringExpense> futureExpenses,
     Money dailyBudget,
+    Money todayOutcome,
     IReadOnlyList<MonthlyBalance> monthBalances, FinancialPeriod periodLeft)
 {
     public Currency? Currency { get; } = currency;
@@ -26,6 +27,7 @@ public sealed class BalanceStatisticResult(
     public Money FutureExpensesSum { get; } = futureExpensesSum;
     public IReadOnlyCollection<MissingRecurringExpense> FutureExpenses { get; } = futureExpenses;
     public Money DailyBudget { get; } = dailyBudget;
+    public Money TodayOutcome { get; } = todayOutcome;
     public IReadOnlyList<MonthlyBalance> MonthBalances { get; } = monthBalances;
     public FinancialPeriod PeriodLeft { get; } = periodLeft;
 }
@@ -45,7 +47,7 @@ public class BalanceStatisticService(
     {
         var now = dateTimeService.Now();
         var today = dateTimeService.Today();
-        var period = SpendingHistoryPeriod.FromCalculationStart(today, dateFrom); // считаем один раз, переиспользуем ниже
+        var period = SpendingHistoryPeriod.FromCalculationStart(today, dateFrom);
 
         var recurringDefinitions = await recurringExpenseDefinitionsRepository.GetActiveDefinitions(currency, cancellationToken);
 
@@ -65,10 +67,10 @@ public class BalanceStatisticService(
         var saldo = SumSaldo(monthlyBalances, currency);
 
         var monthIncome = FinanceCalculator.Sum(allIncomes, currency, monthRange);
-        var (dailyBudget,  futureExpensesSum, futureExpenses) = financeStatistics.CalculateMoneyPerDay(
+        var (dailyBudget, todayOutcome,  futureExpensesSum, futureExpenses) = financeStatistics.CalculateMoneyPerDay(
             monthIncome, allOutcomes, dateFrom, financialPeriod, today, recurringDefinitions, recurringHistory);
         
-        return new BalanceStatisticResult(currency, monthRange, saldo, futureExpensesSum, futureExpenses, dailyBudget, monthlyBalances, financialPeriod);
+        return new BalanceStatisticResult(currency, monthRange, saldo, futureExpensesSum, futureExpenses, dailyBudget, todayOutcome, monthlyBalances, financialPeriod);
     }
 
     private async Task<IReadOnlyList<Outcome>> LoadExtraRecurringHistoryIfNeeded(
