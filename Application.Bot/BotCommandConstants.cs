@@ -18,6 +18,7 @@ public static class BotCommandConstants
     public const string StatisticBySubcategory = "/statisticBySubcategory";
     public const string StatisticBySubcategoryByMonth = "/statisticBySubcategoryByMonth";
     public const string Myself = "/myself";
+    public const string Sync = "/sync";
     
     // Events (notifications)
     public const string Statistics = "/statistics";

@@ -80,7 +80,7 @@ namespace Application.Bot
     {
         public IRequest? CreateCommand(string commandText, long chatId)
         {
-            return commandText switch
+            return commandText.Split(" ")[0] switch
             {
                 BotCommandConstants.Start => new StartSessionCommand { SessionId = chatId },
                 BotCommandConstants.Cancel => new CancelSessionCommand { SessionId = chatId },
@@ -95,6 +95,7 @@ namespace Application.Bot
                 BotCommandConstants.StatisticBySubcategory => new SetStatisticsModeCommand { SessionId = chatId, Mode = StatisticsQueryMode.SubcategoryTotal },
                 BotCommandConstants.StatisticBySubcategoryByMonth => new SetStatisticsModeCommand { SessionId = chatId, Mode = StatisticsQueryMode.SubcategoryByMonth },
                 BotCommandConstants.Myself => new CreateOutcomeQuestionnaireCommand { SessionId = chatId },
+                BotCommandConstants.Sync => new SyncRequest() { SessionId = chatId, SyncRange = commandText.Replace(BotCommandConstants.Sync, "").Trim()},
                 _ => null
             };
         }

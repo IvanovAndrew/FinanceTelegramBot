@@ -230,4 +230,13 @@ public static class Screens
         Text = "Enter the order id. It starts from 2 letters followed 10 numbers",
         Mode = ScreenMode.Replace
     };
+
+    public static Screen EnterSyncRange()
+    {
+        return new Screen()
+        {
+            Text = "Enter the sync range. For example, 1-09-2026 - 30-09-2026 or 09-2026",
+            Mode = ScreenMode.Replace,
+        };
+    }
 }
