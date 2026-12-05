@@ -20,7 +20,13 @@ public static class Categories
                 Sub("taxi", "Такси"),
                 Sub("routetaxi", "Маршрутка"),
                 Sub("transportcard", "Транспортная карта"),
-                Sub("rent", "Аренда"));
+                Sub("scooter", "Электросамокат"));
+        
+        public static readonly Category Car = Cat("Car", "Автомобиль", null,
+            Sub("rent", "Аренда"),
+            Sub("insurance", "Страховка"),
+            Sub("parking", "Парковка"),
+            Sub("oil", "Бензин"));
 
         public static readonly Category Restaurants = Cat(
             "Restaurants",
@@ -77,18 +83,18 @@ public static class Categories
                 Sub("toys", "Игрушки"),
                 Sub("drugs", "Лекарства"),
                 Sub("vetclinic", "Ветклиника"),
-                Sub("stray", "Уличные"),
                 Sub("nunny", "Котоняня"),
                 Sub("other", "Прочее"));
 
-        public static readonly Category ClothesAndShoes = Cat("ClothesAndShoes", "Одежда, обувь", null,
+        public static readonly Category Stray = Cat("Stray", "Уличные", null,
+            Sub("cats", "Коты"),
+            Sub("dogs", "Собаки"));
+
+        public static readonly Category ClothesAndShoes = Cat("ClothesAndShoes", "Личные вещи", null,
             Sub("clothes", "Одежда"),
             Sub("shoes", "Обувь"),
-            Sub("renovation", "Ремонт"),
-            Sub("accessories", "Аксессуары"),
-            Sub("atelier", "Ателье"),
-            Sub("laundry", "Прачечная"),
-            Sub("drycleaning", "Химчистка"));
+            Sub("renovation", "Уход и ремонт"),
+            Sub("other", "Прочее"));
 
         public static readonly Category Leisure = Cat("Leisure", "Досуг", null,
             Sub("cinematheatre", "Кино/театры"),
@@ -114,18 +120,18 @@ public static class Categories
             Sub("crosswords", "Кроссворды"),
             Sub("boardgame", "Настольные игры"),
             Sub("manicure", "Маникюр"));
-    
-        public static readonly Category ForHouse = Cat("ForHouse", "Товары в дом", null,
-                Sub("fortoilet", "Для туалета"),
-                Sub("forwashing", "Для стирки"),
-                Sub("forkitchen", "Для кухни"),
-                Sub("packages", "Мешки и пакеты"),
-                Sub("forcoziness", "Уют"),
-                Sub("forcleanup", "Для уборки"),
-                Sub("forflowers", "Для цветов"),
-                Sub("renovation", "Ремонт"),
-                Sub("textile", "Текстиль"),
-                Sub("cancellior", "Канцтовары"));
+
+        public static readonly Category ForHouse = Cat("ForHouse", "Бытовые товары", null,
+            Sub("toilet", "Туалет и ванная"),
+            Sub("washing", "Стирка"),
+            Sub("kitchen", "Кухня"),
+            Sub("coziness", "Уют"),
+            Sub("cleanup", "Уборка"),
+            Sub("flowers", "Цветы"),
+            Sub("renovation", "Ремонт"),
+            Sub("textile", "Текстиль"));
+
+        public static readonly Category Cancellior = Cat("Cancellior", "Канцтовары");
 
         public static readonly Category OnlineService = Cat("Onlineservice", "Онлайн-сервисы");
 
@@ -138,10 +144,13 @@ public static class Categories
         public static readonly Category Bank = Cat("Bank", "Банк");
         public static readonly Category Psycologist = Cat("Psycologist", "Психолог");
         public static readonly Category Devices = Cat("Devices", "Техника", null, 
-            Sub("accessories", "Аксессуары"), 
+            Sub("gadgets", "Устройства"),
+            Sub("headphones", "Наушники"),
+            Sub("cables", "Кабели и зарядки"), 
+            Sub("protection", "Защита и чехлы"), 
             Sub("battery", "Батарейки"), 
-            Sub("gadget", "Устройство"),
-            Sub("renovation", "Ремонт"));
+            Sub("repair", "Ремонт"),
+            Sub("other", "Прочее"));
         
         public static readonly Category Cigarettes = Cat("Cigarettes", "Сигареты");
 
@@ -188,11 +197,12 @@ public static class Categories
     
         public static readonly IReadOnlyList<Category> All =
         [
-            Food, Pets, Bank, BigDeal, Beauty, Cigarettes, 
-            ClothesAndShoes, Devices, Leisure, CurrencyExchange, Delivery, Documents, 
+            Food, Pets, Bank, BigDeal, Beauty, 
+            Cancellior, Car, Cigarettes, ClothesAndShoes, 
+            Devices, Leisure, CurrencyExchange, Delivery, Documents, 
             Education, Flat, ForHouse, Gifts, Health, Hobby, Hygiene,
-            OnlineService, Phone, Psycologist, Restaurants, Savings, Transport, 
-            Travel, Other
+            OnlineService, Phone, Psycologist, Restaurants, Savings, Stray,
+            Transport, Travel, Other
         ];
         
         public static readonly IReadOnlyList<Category> Popular =

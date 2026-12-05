@@ -23,7 +23,7 @@ public record FinancialPeriod
     public bool Includes(DateOnly date) => Start <= date && date <= End;
 }
 
-public record DailyBudget(Money dailyMoney, Money futureExpensesSum, IReadOnlyList<MissingRecurringExpense> futureExpenses);
+public record DailyBudget(Money dailyMoney, Money todayOutcome, Money futureExpensesSum, IReadOnlyList<MissingRecurringExpense> futureExpenses);
 
 public class FinanceStatisticsService(IRecurringExpensesService recurringExpensesService/*, ILogger<FinanceStatisticsService> logger*/)
 {
@@ -44,7 +44,11 @@ public class FinanceStatisticsService(IRecurringExpensesService recurringExpense
 
         var moneyLeft = balance - spentSoFar - unpaidRecurring;
         var dailyMoney = moneyLeft.Amount > 0 ? moneyLeft / period.DaysRemaining : zero;
+        var todayOutcome = outcomes
+            .Where(o => o.Date == today)
+            .Select(o => o.Amount)
+            .Aggregate(zero, (a, b) => a + b);
 
-        return new DailyBudget(dailyMoney, unpaidRecurring, missingRecurring);
+        return new DailyBudget(dailyMoney, todayOutcome, unpaidRecurring, missingRecurring);
     }
 }

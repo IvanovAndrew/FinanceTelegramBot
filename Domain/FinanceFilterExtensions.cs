@@ -3,8 +3,8 @@ namespace Domain;
 public static class FinanceFilterExtensions
 {
     /// <summary>
-    /// Верно, если всё, что удовлетворяет requested, обязательно удовлетворяет и cached —
-    /// то есть по данным, закэшированным под cached, можно ответить на requested без похода в репозиторий.
+    /// Returns true if everything that satisfies requested also satisfies cached —
+    /// meaning the data cached under cached can answer requested without hitting the repository.
     /// </summary>
     public static bool IsSupersetOf(this FinanceFilter cached, FinanceFilter requested)
     {

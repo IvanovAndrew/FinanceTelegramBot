@@ -1,13 +1,42 @@
 ﻿namespace Domain.Services;
 
-public enum RecurringFrequency
+public abstract record Schedule
 {
-    Weekly, Biweekly, Monthly
+    private Schedule() { }
+
+    // Every month; day of month, last day, or unspecified
+    public sealed record Monthly(MonthDay Day) : Schedule;
+
+    // Every week; day of week may be unspecified
+    public sealed record Weekly(DayOfWeek? Day) : Schedule;
+
+    // Every two weeks; Anchor is needed to know which week is "the right one"
+    public sealed record Biweekly(DayOfWeek? Day, DateOnly? Anchor) : Schedule;
+
+    // One-time payment; date may not be known yet
+    public sealed record Once(DateOnly? Date) : Schedule;
 }
 
-public enum Way
+public abstract record MonthDay
 {
-    Fixed, PriorPeriod
+    private MonthDay() { }
+
+    public sealed record Fixed(int Number) : MonthDay   // validate 1..31 in constructor/factory
+    {
+        public int Number { get; } = Number is >= 1 and <= 31
+            ? Number
+            : throw new ArgumentOutOfRangeException(nameof(Number));
+    }
+    public sealed record Last : MonthDay;
+    public sealed record Unspecified : MonthDay;
+}
+
+public abstract record AmountRule
+{
+    private AmountRule() { }
+
+    public sealed record Fixed(Money Amount) : AmountRule;
+    public sealed record PriorPeriod(Currency Currency) : AmountRule;
 }
 
 public record RecurringExpenseDefinition(
@@ -15,7 +44,6 @@ public record RecurringExpenseDefinition(
     Category Category,
     SubCategory? SubCategory,
     Shop? Shop,
-    RecurringFrequency Frequency,
-    Way Way,
-    Money? ExpectedAmount
+    Schedule Schedule,
+    AmountRule Amount
 );

@@ -1,3 +1,5 @@
+using Domain.Services;
+
 namespace Domain;
 
 public class Statistic<T>

@@ -13,6 +13,7 @@ namespace Domain
         public static Currency RSD = new("RSD", "din");
         public static Currency TRY = new("TRY", "\u20ba");
         public static Currency THB = new("THB", "฿");
+        public static Currency AED = new("AED", "د.إ");
         
         private static Dictionary<string, Currency> _mapping = new()
         {
@@ -29,6 +30,8 @@ namespace Domain
             ["лир"] = TRY,
             ["бат"] = THB,
             ["bat"] = THB,
+            ["dirham"] = AED,
+            ["дирхам"] = AED
         };
         
         public readonly string Name;

@@ -7,10 +7,10 @@ public readonly struct YearMonth : IEquatable<YearMonth>, IComparable<YearMonth>
     
     public YearMonth(int year, int month)
     {
-        if (month < 1 || month > 12)
+        if (month is < 1 or > 12)
             throw new ArgumentOutOfRangeException(nameof(month));
         
-        if (year < 2000 || year > 9999)
+        if (year is < 2000 or > 9999)
             throw new ArgumentOutOfRangeException(nameof(year));
         
         Year = year;

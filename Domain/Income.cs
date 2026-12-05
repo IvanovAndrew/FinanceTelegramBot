@@ -6,6 +6,7 @@ public class Income : IMoneyTransfer
     public DateOnly Date { get; init; }
     public Category Category { get; init; }
     public SubCategory? SubCategory { get; }
+    public Shop? Shop { get; init; }
     public string? Description { get; init;}
     public Money Amount { get; init; }
     
@@ -15,6 +16,7 @@ public class Income : IMoneyTransfer
             "Income",
             $"Date: {Date:dd.MM.yyyy}",
             $"Category: {Category.Name}",
+            $"Shop: {Shop}",
             $"Description: {Description ?? string.Empty}",
             $"Amount: {Amount}",
             "");
