@@ -1,5 +1,7 @@
-﻿using Application.Api;
+using Application.Api;
+using Application.Core.Services;
 using Domain;
+using Infrastructure;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using TelegramBot.Contracts;
@@ -96,6 +98,45 @@ public class TransactionController(IMediator mediator, ILogger<TransactionContro
             {
                 Success = false,
                 Error = e.Message,
+            };
+        }
+    }
+    
+    [HttpPost("fns/qr/save")]
+    public async Task<SaveCheckDto> SaveTransactionFromQr(
+        [FromBody] byte[]? imageBytes,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var qrResult = await mediator.Send(new DecodeQrCodeCommand(imageBytes), cancellationToken);
+            if (!qrResult.IsSuccess || string.IsNullOrWhiteSpace(qrResult.Value))
+            {
+                return new SaveCheckDto
+                {
+                    Success = false,
+                    Error = qrResult.Error ?? "Failed to decode QR code from image."
+                };
+            }
+
+            var saveResult = await mediator.Send(new SaveFnsCheckCommand
+            {
+                Url = qrResult.Value
+            }, cancellationToken);
+
+            return SaveCheckMapper.ToDto(saveResult);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, "Error saving FNS receipt from QR code");
+            return new SaveCheckDto
+            {
+                Success = false,
+                Error = e.Message
             };
         }
     }
