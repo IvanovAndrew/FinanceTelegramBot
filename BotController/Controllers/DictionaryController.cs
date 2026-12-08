@@ -3,8 +3,8 @@
 namespace TelegramBot.Controllers;
 
 [ApiController]
-[Route("api")]
-public class CategoryController : ControllerBase
+[Route("api/v1/[controller]")]
+public class DictionaryController : ControllerBase
 {
     [HttpGet("categories")]
     public List<Contracts.CategoryDTO> GetCategories(bool isOutcome, bool includeOutdated = false)
@@ -35,6 +35,21 @@ public class CategoryController : ControllerBase
                     })
                 ],
                 IsPopular = Domain.Categories.Outcome.Popular.Contains(c)
+            })
+        ];
+    }
+    
+    [HttpGet("currencies")]
+    public List<Contracts.CurrencyDTO> GetCurrencies()
+    {
+        return
+        [
+            .. Domain.Currency.GetAvailableCurrencies().Select(c => new Contracts.CurrencyDTO()
+            {
+                Name = c.Name,
+                Symbol = c.Symbol,
+                Format = c.Format,
+                IsPopular = c.IsPopular
             })
         ];
     }
