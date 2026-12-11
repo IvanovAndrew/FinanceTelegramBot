@@ -8,45 +8,36 @@ using TelegramBot.Mappers;
 namespace TelegramBot.Controllers;
 
 [ApiController]
-[Route("api/analytics")]
-public class AnalyticsController : ControllerBase
+[Route("api/v1/[controller]")]
+public class AnalyticsController(IMediator mediator, ILogger<AnalyticsController> logger) : ControllerBase
 {
-    private readonly IMediator _mediator;
-    private readonly ILogger _logger;
+    private readonly ILogger _logger = logger;
 
-    public AnalyticsController(IMediator mediator, ILogger<AnalyticsController> logger)
-    {
-        _mediator = mediator;
-        _logger = logger;
-    }
-    
-    [HttpGet("summary")]
-    public async Task<BalanceDTO> GetSummary([FromQuery] string currency, [FromQuery] DateOnly start, CancellationToken cancellationToken)
+    [HttpGet("overview")]
+    public async Task<OverviewDTO> Overview([FromQuery] string currency, [FromQuery] DateOnly start, CancellationToken cancellationToken)
     {
         _logger.LogInformation("Fetching summary for {Currency} starting from {Start}", currency, start);
         
-        var summary = await _mediator.Send(new GetBalanceStatisticApiCommand()
+        var overview = await mediator.Send(new GetOverviewApiCommand()
         {
             Currency = Currency.Parse(currency),
             StartDate = YearMonth.From(start)
         }, cancellationToken);
 
-        return new BalanceDTO()
+        return new OverviewDTO()
         {
-            Currency = summary.Currency.Name,
-            DailyBudgetLimit = summary.DailyBudget.Amount,
-            TodayOutcome = summary.TodayOutcome.Amount,
-            DaysUntilPayday = summary.PeriodLeft.DaysRemaining,
-            FutureExpenses = summary.FutureExpenses.Select(FutureExpenseMapper.ToDto).ToList(),
-            FutureExpensesTotal = summary.FutureExpensesSum.Amount,
-            Payday = summary.PeriodLeft.End,
-            StartPeriod = summary.PeriodLeft.IncludeStart? summary.PeriodLeft.Start : summary.PeriodLeft.Start.AddDays(1),
-            
-            TotalIncome = summary.MonthBalances.Sum(x => x.Balance.Income.Amount),
-            TotalOutcome = summary.MonthBalances.Sum(x => x.Balance.Outcome.Amount),
-            TotalBalance = summary.MonthBalances.Sum(x => x.Balance.Saldo.Amount),
-            
-            RealFreeMoney = summary.Saldo.Amount - summary.FutureExpensesSum.Amount,
+            Period = new PeriodDTO(){Start = overview.Period.Start, End = overview.Period.End, DaysRemaining = overview.Period.DaysRemaining },
+            Balance = MoneyMapper.ToDto(overview.Balance),
+            Expenses = MoneyMapper.ToDto(overview.Expenses),
+            Income = MoneyMapper.ToDto(overview.Income),
+            Savings = MoneyMapper.ToDto(overview.Savings),
+            Budget = BudgetSummaryMapper.ToDto(overview.Budget),
+            Obligations = new ObligationsSummaryDTO()
+            {
+                Remaining = MoneyMapper.ToDto(overview.Obligations.Remaining),
+                Upcoming = overview.Obligations.Upcoming.Select(FutureExpenseMapper.ToDto).ToList()
+            },
+            Forecast = new ForecastDTO(){DueDate = overview.Forecast.DueDate, Expenses = MoneyMapper.ToDto(overview.Forecast.Expenses), Balance = MoneyMapper.ToDto(overview.Forecast.Balance)}
         };
     }
     
@@ -55,7 +46,7 @@ public class AnalyticsController : ControllerBase
     {
         _logger.LogInformation("Fetching spending history from {Start} in {Currency}", start, currency);
 
-        var result = await _mediator.Send(new GetSpendingHistoryApiCommand
+        var result = await mediator.Send(new GetSpendingHistoryApiCommand
         {
             StartMonth = YearMonth.From(start),
             Currency = Currency.Parse(currency)
@@ -63,34 +54,15 @@ public class AnalyticsController : ControllerBase
 
         return new SpendingHistoryDTO
         {
-            Currency = result.Currency.Name,
             Months = result.Months.Select(m => new MonthSpendingDTO
             {
                 Month = m.Month.ToDateOnly(1),
-                Total = m.Total.Amount,
-                TotalOutcome = m.OutcomeTotal.Amount,
-                RealOutcomeTotal = m.RealOutcomeTotal.Amount,
-                TotalIncome = m.IncomeTotal.Amount,
-                OutcomeCategories = (m.OutcomeCategories ?? []).Select(c => new CategorySpendingDTO
-                {
-                    Category = c.Category?.Code ?? Categories.Outcome.Other.Code,
-                    Total = c.Total.Amount,
-                    SubCategories = (c.SubCategories ?? []).Select(s => new SubCategorySpendingDTO
-                    {
-                        SubCategory = s.SubCategory?.Code ?? string.Empty,
-                        Total = s.Total.Amount
-                    }).ToList()
-                }).ToList(),
-                IncomeCategories = (m.IncomeCategories ?? []).Select(c => new CategorySpendingDTO
-                {
-                    Category = c.Category?.Code ?? Categories.Income.Others.Code,
-                    Total = c.Total.Amount,
-                    SubCategories = (c.SubCategories ?? []).Select(s => new SubCategorySpendingDTO
-                    {
-                        SubCategory = s.SubCategory?.Code ?? string.Empty,
-                        Total = s.Total.Amount
-                    }).ToList()
-                }).ToList()
+                Total = MoneyMapper.ToDto(m.Total),
+                TotalOutcome = MoneyMapper.ToDto(m.OutcomeTotal),
+                RealOutcomeTotal = MoneyMapper.ToDto(m.RealOutcomeTotal),
+                TotalIncome = MoneyMapper.ToDto(m.IncomeTotal),
+                OutcomeCategories = m.OutcomeCategories.Select(x => CategorySpendingMapper.ToDto(x, Categories.Outcome.Other.Code)).ToList(),
+                IncomeCategories = m.IncomeCategories.Select(x => CategorySpendingMapper.ToDto(x, Categories.Income.Others.Code)).ToList(),
             }).ToList()
         };
     }
@@ -100,7 +72,7 @@ public class AnalyticsController : ControllerBase
     {
         _logger.LogInformation("Fetching spending history from {Start} to {End} in {Currency}", startDate, endDate, currency);
 
-        var result = await _mediator.Send(new GetSpendingDailyHistoryApiCommand
+        var result = await mediator.Send(new GetSpendingDailyHistoryApiCommand
         {
             From = startDate,
             To = endDate,
@@ -113,45 +85,26 @@ public class AnalyticsController : ControllerBase
             Days = result.Days.Select(d => new DaySpendingDTO
             {
                 Day = d.Day,
-                Total = d.Total.Amount,
+                Total = MoneyMapper.ToDto(d.Total),
                 Shops = d.ShopChecks.Select(c => new ShopSpendingDTO()
                 {
                     Name = c.Shop?.Name,
-                    Categories = c.Categories.Select(x => new CategorySpendingDTO()
-                        {
-                            Category = x.Category.Code,
-                            Total = x.Total.Amount,
-                            SubCategories = x.SubCategories.Select(s => new SubCategorySpendingDTO
-                            {
-                                SubCategory = s.SubCategory?.Code,
-                                Total = s.Total.Amount
-                            }).ToList(),
-                        }).ToList()
+                    Categories = c.Categories.Select(x => CategorySpendingMapper.ToDto(x, Categories.Outcome.Other.Code)).ToList(),
                 }).ToList()
             }).ToList()
         };
     }
     
     [HttpGet("daily")]
-    public async Task<List<MoneyTransferDTO>> GetDayExpenses([FromQuery] string currency, [FromQuery] DateOnly start, CancellationToken cancellationToken)
+    public async Task<List<MoneyTransferDTO>> GetDayTransactions([FromQuery] string currency, [FromQuery] DateOnly start, CancellationToken cancellationToken)
     {
-        _logger.LogInformation("Fetching daily expenses for {Date} in {Currency}", start, currency);
+        _logger.LogInformation("Fetching daily transactions for {Date} in {Currency}", start, currency);
         
-        var outcomes = await _mediator.Send(new GetDayOutcomesRequestCommand(){
+        var transactions = await mediator.Send(new GetDayTransactionsRequestCommand(){
             Date = start,
             Currency = currency
         }, cancellationToken);
         
-        return outcomes.Select(o => new MoneyTransferDTO()
-        {
-            IsOutcome = true,
-            Date = o.Date,
-            Category = o.Category.Code,
-            SubCategory = o.SubCategory?.Code,
-            Shop = o.Shop?.Name,
-            Description = o.Description,
-            Amount = o.Amount.Amount,
-            Currency = o.Amount.Currency.Name
-        }).ToList();
+        return transactions.Select(MoneyTransferMapper.ToDto).ToList();
     }
 }

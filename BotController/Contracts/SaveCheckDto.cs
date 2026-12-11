@@ -12,5 +12,5 @@ public class SaveCheckDto
     public string? Error { get; set; }
     
     [DataMember]
-    public ShopExpensesDto? ShopExpenses { get; set; }
+    public TransactionDto? ShopExpenses { get; set; }
 }

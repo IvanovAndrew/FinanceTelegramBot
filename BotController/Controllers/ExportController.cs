@@ -9,7 +9,7 @@ using TelegramBot.Export;
 namespace TelegramBot.Controllers;
 
 [ApiController]
-[Route("api")]
+[Route("api/v1")]
 public class ExportController(IMediator mediator, IMemoryCache cache, ILogger<ExportController> logger)
     : ControllerBase
 {
@@ -28,7 +28,7 @@ public class ExportController(IMediator mediator, IMemoryCache cache, ILogger<Ex
         logger.LogInformation("Exporting {Format} for {Currency} from {From} to {To}",
             dto.Format, dto.Currency, dto.StartDate, dto.EndDate);
 
-        var data = await mediator.Send(new GetOutcomeApiCommand
+        var data = await mediator.Send(new GetTransactionsApiCommand
         {
             StartDate = dto.StartDate,
             EndDate = dto.EndDate,
@@ -38,7 +38,7 @@ public class ExportController(IMediator mediator, IMemoryCache cache, ILogger<Ex
         var rows = new List<ExportRow>();
         foreach (var (day, shops) in data.OrderBy(x => x.Key))
         foreach (var shop in shops)
-        foreach (var o in shop.Outcomes)
+        foreach (var o in shop.Positions)
         {
             rows.Add(new ExportRow(
                 day,

@@ -8,14 +8,15 @@ using MediatR;
 namespace Application.Bot.Statistic;
 
 public class BalanceStatisticPaydayCalculatedEventHandler(IConversation conversation)
-    : INotificationHandler<BalanceStatisticCalculatedEvent>
+    : INotificationHandler<OverviewCalculatedEvent>
 {
-    public async Task Handle(BalanceStatisticCalculatedEvent notification, CancellationToken cancellationToken)
+    public async Task Handle(OverviewCalculatedEvent notification, CancellationToken cancellationToken)
     {
-        var text = Text(notification.Currency, notification.MonthBalances, notification.FutureExpenses,
-            notification.PeriodLeft, notification.DailyBudget);
-
-        await conversation.Update(notification.SessionId, Screens.NotifyWithStyle(text), cancellationToken);
+        throw new NotImplementedException();
+        // var text = Text(notification.Currency, notification.MonthBalances, notification.FutureExpenses,
+        //     notification.PeriodLeft, notification.DailyBudget);
+        //
+        // await conversation.Update(notification.SessionId, Screens.NotifyWithStyle(text), cancellationToken);
     }
 
     private string Text(Currency currency, IReadOnlyList<MonthlyBalance> monthBalances,
@@ -23,7 +24,7 @@ public class BalanceStatisticPaydayCalculatedEventHandler(IConversation conversa
     {
         var zero = Money.Zero(currency);
         var totalBalance =
-            monthBalances.Aggregate(new Balance(zero, zero), (acc, monthBalance) => acc + monthBalance.Balance);
+            monthBalances.Aggregate(new Balance(zero, zero, zero), (acc, monthBalance) => acc + monthBalance.Balance);
 
         var ending = "дней";
         if (period.DaysRemaining % 10 == 1 && period.DaysRemaining != 11)
@@ -42,7 +43,7 @@ public class BalanceStatisticPaydayCalculatedEventHandler(IConversation conversa
             .AppendLine("Summary")
             .AppendLine($"From {monthBalances.First().Month.ToString(DateFormat.FullMonthName)}")
             .AppendLine($"Income: {totalBalance.Income}")
-            .AppendLine($"Outcome: {totalBalance.Outcome}")
+            .AppendLine($"Outcome: {totalBalance.Expenses}")
             .AppendLine($"Total balance: {totalBalance.Saldo}")
             .AppendLine($"Future expenses: {string.Join(", ", futureExpensesSum)}")
             .AppendLine($"Safe to spend: {totalBalance.Saldo - futureExpensesSum}")

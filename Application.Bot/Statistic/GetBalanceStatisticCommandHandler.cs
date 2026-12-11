@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 namespace Application.Bot.Statistic;
 
 public class GetBalanceStatisticCommandHandler(
+    IFinancialPeriodDataService financialPeriodDataService,
     IBalanceStatisticService balanceStatisticService,
     IMediator mediator,
     ILogger<GetBalanceStatisticCommandHandler> logger) : IRequestHandler<GetBalanceStatisticCommand>
@@ -21,20 +22,24 @@ public class GetBalanceStatisticCommandHandler(
 
         try
         {
-            var result = await balanceStatisticService.Calculate(request.Query.MonthRange.From, request.Query.Currency, cancellationToken);
+            var data = await financialPeriodDataService.Load(
+                request.Query.MonthRange.From,
+                request.Query.Currency,
+                cancellationToken);
+            
+            var result = balanceStatisticService.Calculate(data, request.Query.Currency);
 
-            await mediator.Publish(new BalanceStatisticCalculatedEvent
-            {
-                SessionId = request.SessionId,
-                Currency = result.Currency,
-                MonthBalances = result.MonthBalances,
-                FutureExpenses = result.FutureExpenses,
-                Saldo = result.Saldo,
-                DailyBudget = result.DailyBudget,
-                TodayOutcome = result.TodayOutcome,
-                MonthRange = result.MonthRange,
-                PeriodLeft = result.PeriodLeft,
-            }, cancellationToken);
+            // await mediator.Publish(new BalanceStatisticCalculatedEvent
+            // {
+            //     SessionId = request.SessionId,
+            //     Currency = result.Currency,
+            //     MonthBalances = result.MonthBalances,
+            //     FutureExpenses = result.FutureExpenses,
+            //     Saldo = result.Saldo,
+            //     TodayOutcome = result.TodayOutcome,
+            //     MonthRange = result.MonthRange,
+            //     PeriodLeft = result.FinancialPeriod,
+            // }, cancellationToken);
         }
         catch (NoFinanceDataException)
         {

@@ -3,7 +3,7 @@ using MediatR;
 
 namespace Application.Api;
 
-public record GetOutcomeApiCommand : IRequest<IReadOnlyDictionary<DateOnly, IReadOnlyList<ShopExpenses>>>
+public record GetTransactionsApiCommand : IRequest<IReadOnlyDictionary<DateOnly, IReadOnlyList<Transaction>>>
 {
     public DateOnly StartDate { get; init; }
     public DateOnly EndDate { get; init; }

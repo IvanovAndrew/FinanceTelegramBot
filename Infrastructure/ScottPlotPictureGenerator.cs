@@ -96,7 +96,7 @@ public class ScottPlotPictureGenerator : IPictureGenerator
         // ScottPlot works with DateTime
         double[] dates = data.Select(d => d.Month.ToDateTime().ToOADate()).ToArray();
         double[] incomes = data.Select(d => (double) d.Balance.Income.Amount).ToArray();
-        double[] outcomes = data.Select(d => (double) d.Balance.Outcome.Amount).ToArray();
+        double[] outcomes = data.Select(d => (double) d.Balance.Expenses.Amount).ToArray();
 
         var plot = new Plot();
 
@@ -152,7 +152,7 @@ public class ScottPlotPictureGenerator : IPictureGenerator
 
     private int CalculateStepSize(IReadOnlyList<MonthlyBalance> data)
     {
-        var numbers = data.Select(d => Math.Max(d.Balance.Income.Amount, d.Balance.Outcome.Amount));
+        var numbers = data.Select(d => Math.Max(d.Balance.Income.Amount, d.Balance.Expenses.Amount));
         return CalculateStepSize(numbers);
     }
 

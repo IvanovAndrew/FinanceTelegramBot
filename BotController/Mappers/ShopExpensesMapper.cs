@@ -5,16 +5,15 @@ namespace TelegramBot.Mappers;
 
 public static class ShopExpensesMapper
 {
-    public static ShopExpensesDto ToDto(ShopExpenses shopExpenses)
+    public static TransactionDto ToDto(Transaction transaction)
     {
-        return new ShopExpensesDto()
+        return new TransactionDto()
         {
-            Date = shopExpenses.Date,
-            Shop = shopExpenses.Shop.Name,
-            Total = shopExpenses.Total.Amount,
-            Currency = shopExpenses.Currency.Name,
+            Date = transaction.Date,
+            Shop = transaction.Shop.Name,
+            Total = MoneyMapper.ToDto(transaction.Total),
             
-            Expenses = shopExpenses.Outcomes.Select(MoneyTransferMapper.ToDto).ToList()
+            Positions = transaction.Positions.Select(MoneyTransferMapper.ToDto).ToList()
         };
     }
 }

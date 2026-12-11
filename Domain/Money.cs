@@ -32,6 +32,11 @@ namespace Domain
             
             return new Money { Currency = money.Currency, Amount = result };
         }
+        
+        public static Money operator *(Money money, int rate)
+        {
+            return new Money { Currency = money.Currency, Amount = money.Amount * rate };
+        }
 
         public static Result<Money> Parse(string s, Currency currency, IFormatProvider formatProvider)
         {

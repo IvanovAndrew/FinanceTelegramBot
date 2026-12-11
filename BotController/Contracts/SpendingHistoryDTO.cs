@@ -6,9 +6,6 @@ namespace TelegramBot.Contracts;
 public class SpendingHistoryDTO
 {
     [DataMember]
-    public string Currency { get; set; }
-
-    [DataMember]
     public List<MonthSpendingDTO> Months { get; set; }
 }
 
@@ -29,7 +26,7 @@ public class DaySpendingDTO
     public DateOnly Day { get; set; } 
 
     [DataMember]
-    public decimal Total { get; set; }
+    public MoneyDTO Total { get; set; }
 
     [DataMember]
     public List<ShopSpendingDTO> Shops { get; set; }
@@ -42,16 +39,16 @@ public class MonthSpendingDTO
     public DateOnly Month { get; set; } 
 
     [DataMember]
-    public decimal Total { get; set; }
+    public MoneyDTO Total { get; set; }
     
     [DataMember]
-    public decimal TotalOutcome { get; set; }
+    public MoneyDTO TotalOutcome { get; set; }
 
     [DataMember]
-    public decimal RealOutcomeTotal { get; set; }
+    public MoneyDTO RealOutcomeTotal { get; set; }
     
     [DataMember]
-    public decimal TotalIncome { get; set; }
+    public MoneyDTO TotalIncome { get; set; }
 
     [DataMember]
     public List<CategorySpendingDTO> OutcomeCategories { get; set; }
@@ -74,7 +71,7 @@ public class CategorySpendingDTO
     public string Category { get; set; } 
 
     [DataMember]
-    public decimal Total { get; set; }
+    public MoneyDTO Total { get; set; }
 
     [DataMember]
     public List<SubCategorySpendingDTO> SubCategories { get; set; }
@@ -87,5 +84,5 @@ public class SubCategorySpendingDTO
     public string SubCategory { get; set; }
 
     [DataMember]
-    public decimal Total { get; set; }
+    public MoneyDTO Total { get; set; }
 }

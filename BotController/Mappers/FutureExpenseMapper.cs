@@ -1,11 +1,12 @@
-﻿using Domain.Services;
+﻿using Domain;
+using Domain.Services;
 using TelegramBot.Contracts;
 
 namespace TelegramBot.Mappers;
 
-public static class FutureExpenseMapper
+internal static class FutureExpenseMapper
 {
-    public static FutureExpenseDTO ToDto(MissingRecurringExpense expense)
+    internal static FutureExpenseDTO ToDto(MissingRecurringExpense expense)
     {
         return new FutureExpenseDTO()
         {
@@ -17,8 +18,7 @@ public static class FutureExpenseMapper
             Start = expense.PaymentDate.Start,
             End = expense.PaymentDate.End,
             
-            Currency = expense.ResolvedAmount?.Currency.Name,
-            Amount = expense.ResolvedAmount?.Amount ?? 0
+            Amount = MoneyMapper.ToDto(expense.ResolvedAmount?? Money.Zero(expense.ResolvedAmount?.Currency))
         };
     }
 }

@@ -6,7 +6,7 @@ namespace TelegramBot.Mappers;
 
 public static class SaveCheckMapper
 {
-    public static SaveCheckDto ToDto(SaveResult<ShopExpenses> saveResult)
+    public static SaveCheckDto ToDto(SaveResult<Transaction> saveResult)
     {
         return new SaveCheckDto()
         {

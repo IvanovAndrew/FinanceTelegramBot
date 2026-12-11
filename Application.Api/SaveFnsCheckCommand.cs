@@ -7,7 +7,7 @@ using MediatR;
 
 namespace Application.Api;
 
-public class SaveFnsCheckCommand : IRequest<SaveResult<ShopExpenses>>
+public class SaveFnsCheckCommand : IRequest<SaveResult<Transaction>>
 {
     public string? Url { get; init; }
     public DateTime? DateTime { get; init; }
@@ -17,9 +17,9 @@ public class SaveFnsCheckCommand : IRequest<SaveResult<ShopExpenses>>
     public decimal? TotalPrice { get; init; }
 }
 
-public class SaveFnsCheckCommandHandler(IFnsReceiptProvider fnsReceiptProvider, IAdminNotificationService notificationService, IFinanceRepository financeRepository) : IRequestHandler<SaveFnsCheckCommand, SaveResult<ShopExpenses>>
+public class SaveFnsCheckCommandHandler(IFnsReceiptProvider fnsReceiptProvider, IAdminNotificationService notificationService, IFinanceRepository financeRepository) : IRequestHandler<SaveFnsCheckCommand, SaveResult<Transaction>>
 {
-    public async Task<SaveResult<ShopExpenses>> Handle(SaveFnsCheckCommand request, CancellationToken cancellationToken)
+    public async Task<SaveResult<Transaction>> Handle(SaveFnsCheckCommand request, CancellationToken cancellationToken)
     {
         CheckRequisite checkRequisite;
         
@@ -30,13 +30,13 @@ public class SaveFnsCheckCommandHandler(IFnsReceiptProvider fnsReceiptProvider, 
         else
         {
             var fiscalDocumentNumber = FiscalDocumentNumber.Create(request.FiscalDocumentNumber ?? string.Empty);
-            if (!fiscalDocumentNumber.IsSuccess) return SaveResult<ShopExpenses>.Fail(fiscalDocumentNumber.Error);
+            if (!fiscalDocumentNumber.IsSuccess) return SaveResult<Transaction>.Fail(fiscalDocumentNumber.Error);
             
             var fiscalDocumentSign = FiscalDocumentSign.Create(request.FiscalDocumentSign ?? string.Empty);
-            if (!fiscalDocumentSign.IsSuccess) return SaveResult<ShopExpenses>.Fail(fiscalDocumentSign.Error);
+            if (!fiscalDocumentSign.IsSuccess) return SaveResult<Transaction>.Fail(fiscalDocumentSign.Error);
             
             var fiscalNumber = FiscalNumber.Create(request.FiscalNumber ?? string.Empty);
-            if (!fiscalNumber.IsSuccess) return SaveResult<ShopExpenses>.Fail(fiscalNumber.Error);
+            if (!fiscalNumber.IsSuccess) return SaveResult<Transaction>.Fail(fiscalNumber.Error);
             
             checkRequisite = new CheckRequisite
             {
@@ -54,13 +54,13 @@ public class SaveFnsCheckCommandHandler(IFnsReceiptProvider fnsReceiptProvider, 
         
         if (downloadingResult is {IsSuccess: false, Error: var errorMessage})
         {
-            return SaveResult<ShopExpenses>.Fail(errorMessage);
+            return SaveResult<Transaction>.Fail(errorMessage);
         }
         
         var check = downloadingResult.Value;
         
         if (!check.Outcomes.Any())
-            return SaveResult<ShopExpenses>.Fail("No valid checks found in the provided data.");
+            return SaveResult<Transaction>.Fail("No valid checks found in the provided data.");
 
         if (check.NewOptions.Any())
         {
@@ -71,16 +71,16 @@ public class SaveFnsCheckCommandHandler(IFnsReceiptProvider fnsReceiptProvider, 
 
         if (!saveResult.Success)
         {
-            return SaveResult<ShopExpenses>.Fail(saveResult.ErrorMessage); 
+            return SaveResult<Transaction>.Fail(saveResult.ErrorMessage); 
         }
 
-        var shopExpenses = new ShopExpenses()
+        var shopExpenses = new Transaction()
         {
             Date = check.Outcomes.First().Date,
             Shop = check.Outcomes.First().Shop,
-            Outcomes = check.Outcomes
+            Positions = check.Outcomes
         };
 
-        return SaveResult<ShopExpenses>.Ok(shopExpenses);
+        return SaveResult<Transaction>.Ok(shopExpenses);
     }
 }

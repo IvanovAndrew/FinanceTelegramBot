@@ -24,8 +24,5 @@ public class MoneyTransferDTO
     public string? Description { get; set; }
     
     [DataMember]
-    public decimal Amount { get; set; }
-    
-    [DataMember]
-    public string Currency { get; set; }
+    public MoneyDTO Amount { get; set; }
 }

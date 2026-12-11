@@ -50,7 +50,7 @@ namespace TelegramBot
             services.AddMemoryCache();
             services.AddScoped<IExpenseCategoryMappingCache, ExpenseCategoryMappingCache>();
 
-            services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(LongOperationCanceledEvent).Assembly, typeof(GetBalanceStatisticApiCommand).Assembly, typeof(GetDayOutcomesRequestCommandHandler).Assembly));
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblies(typeof(LongOperationCanceledEvent).Assembly, typeof(GetOverviewApiCommand).Assembly, typeof(GetDayTransactionsRequestCommandHandler).Assembly));
 
             services.AddRefitClient<IFnsApi>()
                 .ConfigureHttpClient(c => c.BaseAddress = new Uri("https://proverkacheka.com"));
@@ -71,7 +71,14 @@ namespace TelegramBot
             services.AddSingleton<ISalaryDayService, SalaryDayService>();
             services.AddSingleton<ISalaryScheduleProvider, SalaryScheduleProvider>();
             services.AddSingleton<ISpendingDayPolicy, SpendingDayPolicy>();
+            services.AddScoped<IFinancialPeriodDataService, FinancialPeriodDataService>();
+            services.AddScoped<IDailyBudgetService, DailyBudgetService>();
             services.AddScoped<IBalanceStatisticService, BalanceStatisticService>();
+            services.AddScoped<IObligationsService, ObligationsService>();
+            services.AddScoped<IForecastService, ForecastService>();
+            services.AddScoped<IOverviewService, OverviewService>();
+            services.AddScoped<IFinancialPeriodStrategy, FinancialPeriodStrategy>();
+            services.AddScoped<FinancialForecastCalculator>();
 
             services.AddTransient<RefitMessageHandler>();
 
@@ -188,7 +195,7 @@ namespace TelegramBot
             {
                 endpoints.MapControllers();
                 
-                endpoints.MapHealthChecks("/api/health", new HealthCheckOptions
+                endpoints.MapHealthChecks("/api/v1/health", new HealthCheckOptions
                 {
                     ResponseWriter = async (context, report) =>
                     {
