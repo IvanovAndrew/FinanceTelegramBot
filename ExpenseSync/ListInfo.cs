@@ -35,12 +35,6 @@ namespace GoogleSheetWriter
         public ExcelColumn? DescriptionColumn;
         
         [ExcelColumn(Write = true, Read = true)]
-        public ExcelColumn AmountRurColumn;
-        
-        [ExcelColumn(Write = true, Read = true)]
-        public ExcelColumn AmountAmdColumn;
-        
-        [ExcelColumn(Write = true, Read = true)]
         public ExcelColumn AmountColumn;
         
         [ExcelColumn(Write = true, Read = true)]
@@ -82,8 +76,6 @@ namespace GoogleSheetWriter
                 $"CategoryColumn = {CategoryColumn}",
                 $"SubCategoryColumn = {SubCategoryColumn}",
                 $"DescriptionColumn = {DescriptionColumn}",
-                $"AmountRurColumn = {AmountRurColumn}",
-                $"AmountAmdColumn = {AmountAmdColumn}",
                 $"{nameof(AmountColumn)} = {AmountColumn}",
                 $"{nameof(CurrencyColumn)} = {CurrencyColumn}");
         }

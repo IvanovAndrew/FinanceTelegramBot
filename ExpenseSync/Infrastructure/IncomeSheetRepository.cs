@@ -98,21 +98,11 @@ public class IncomeSheetRepository : IMoneyTransferRepository
         if (_info.DescriptionColumn is not null)
             excelRowValues[ExcelColumn.DifferenceBetween(_info.DescriptionColumn, firstExcelColumn)] = income.Description;
 
-        if (_info.AmountRurColumn is not null)
-            excelRowValues[ExcelColumn.DifferenceBetween(_info.AmountRurColumn, firstExcelColumn)] =
-                income.Currency == Constants.Currency.RUR ? income.Amount : "";
-
-        if (_info.AmountAmdColumn is not null)
-            excelRowValues[ExcelColumn.DifferenceBetween(_info.AmountAmdColumn, firstExcelColumn)] =
-                income.Currency == Constants.Currency.AMD ? income.Amount : "";
-
         if (_info.AmountColumn is not null)
-            excelRowValues[ExcelColumn.DifferenceBetween(_info.AmountColumn, firstExcelColumn)] =
-                !Constants.BaseCurrencies.Contains(income.Currency) ? income.Amount : "";
+            excelRowValues[ExcelColumn.DifferenceBetween(_info.AmountColumn, firstExcelColumn)] = income.Amount;
 
         if (_info.CurrencyColumn is not null)
-            excelRowValues[ExcelColumn.DifferenceBetween(_info.CurrencyColumn, firstExcelColumn)] =
-                !Constants.BaseCurrencies.Contains(income.Currency) ? income.Currency.ToString() : "";
+            excelRowValues[ExcelColumn.DifferenceBetween(_info.CurrencyColumn, firstExcelColumn)] = income.Currency;
 
         while (excelRowValues[^1] == null)
             excelRowValues.RemoveAt(excelRowValues.Count - 1);
