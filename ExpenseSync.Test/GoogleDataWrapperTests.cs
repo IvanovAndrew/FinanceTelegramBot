@@ -25,10 +25,8 @@ public class GoogleDataWrapperTests
         CategoryColumn = ExcelColumn.FromString("D"),
         SubCategoryColumn = ExcelColumn.FromString("E"),
         DescriptionColumn = ExcelColumn.FromString("F"),
-        AmountRurColumn = ExcelColumn.FromString("G"),
-        AmountAmdColumn = ExcelColumn.FromString("H"),
-        AmountColumn = ExcelColumn.FromString("I"),
-        CurrencyColumn = ExcelColumn.FromString("J"),
+        AmountColumn = ExcelColumn.FromString("G"),
+        CurrencyColumn = ExcelColumn.FromString("H"),
     };
 
     [Fact]
