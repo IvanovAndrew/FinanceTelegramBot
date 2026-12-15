@@ -25,7 +25,8 @@ public class TransactionController(IMediator mediator, ILogger<TransactionContro
             
         return data.ToDictionary(
             x => x.Key, 
-            x => x.Value.Select(ShopExpensesMapper.ToDto).ToList()
+            x => x.Value.Incomes.Select(x => ShopExpensesMapper.ToDto(x)).Concat(
+                                                x.Value.Outcomes.Select(x => ShopExpensesMapper.ToDto(x, negate:true))).ToList()
         );
     }
     

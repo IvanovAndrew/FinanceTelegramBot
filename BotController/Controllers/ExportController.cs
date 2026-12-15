@@ -36,22 +36,36 @@ public class ExportController(IMediator mediator, IMemoryCache cache, ILogger<Ex
         }, ct);
 
         var rows = new List<ExportRow>();
-        foreach (var (day, shops) in data.OrderBy(x => x.Key))
-        foreach (var shop in shops)
-        foreach (var o in shop.Positions)
+        foreach (var (day, dayTransactions) in data.OrderBy(x => x.Key))
         {
-            rows.Add(new ExportRow(
-                day,
-                o.Shop?.Name ?? shop.Shop.Name,
-                o.Category?.ShortName ?? o.Category?.Name ?? "",
-                o.SubCategory?.ShortName ?? o.SubCategory?.Name,
-                o.Description,
-                o.Amount.Amount));
+            foreach (var income in dayTransactions.Incomes)
+            foreach (var position in income.Positions)
+            {
+                rows.Add(new ExportRow(
+                    day,
+                    position.Shop?.Name ?? income.Shop.Name,
+                    position.Category?.ShortName ?? position.Category?.Name ?? "",
+                    position.SubCategory?.ShortName ?? position.SubCategory?.Name,
+                    position.Description,
+                    position.Amount.Amount));
+            }
+            
+            foreach (var outcome in dayTransactions.Outcomes)
+            foreach (var o in outcome.Positions)
+            {
+                rows.Add(new ExportRow(
+                    day,
+                    o.Shop?.Name ?? outcome.Shop.Name,
+                    o.Category?.ShortName ?? o.Category?.Name ?? "",
+                    o.SubCategory?.ShortName ?? o.SubCategory?.Name,
+                    o.Description,
+                    -o.Amount.Amount));
+            }
         }
 
         if (rows.Count == 0) return new ExportCreatedDto(null, "");
 
-        var fileName = $"expenses_{dto.StartDate:yyyy-MM-dd}_{dto.EndDate:yyyy-MM-dd}.{dto.Format}";
+        var fileName = $"transactions_{dto.StartDate:yyyy-MM-dd}_{dto.EndDate:yyyy-MM-dd}.{dto.Format}";
         var file = dto.Format == "pdf"
             ? new StoredExport(ExpensePdf.Build(rows, dto.Currency, dto.StartDate, dto.EndDate), ExpensePdf.ContentType, fileName)
             : new StoredExport(ExpenseXlsx.Build(rows, dto.Currency), ExpenseXlsx.ContentType, fileName);

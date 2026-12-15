@@ -4,14 +4,20 @@ using Microsoft.Extensions.Logging;
 
 namespace Application.Api;
 
-public class GetTransactionsApiHandler(IFinanceRepository financeRepository, ILogger<GetTransactionsApiHandler> logger) : IRequestHandler<GetTransactionsApiCommand, IReadOnlyDictionary<DateOnly, IReadOnlyList<Transaction>>>
+public record DayTransactions
 {
-    public async Task<IReadOnlyDictionary<DateOnly, IReadOnlyList<Transaction>>> Handle(GetTransactionsApiCommand request, CancellationToken cancellationToken)
+    public IReadOnlyList<Transaction> Incomes { get; init; }
+    public IReadOnlyList<Transaction> Outcomes { get; init; }
+}
+
+public class GetTransactionsApiHandler(IFinanceRepository financeRepository, ILogger<GetTransactionsApiHandler> logger) : IRequestHandler<GetTransactionsApiCommand, IReadOnlyDictionary<DateOnly, DayTransactions>>
+{
+    public async Task<IReadOnlyDictionary<DateOnly, DayTransactions>> Handle(GetTransactionsApiCommand request, CancellationToken cancellationToken)
     {
         var outcomes = await financeRepository.ReadOutcomes(new FinanceFilter(){DateFrom = request.StartDate, DateTo = request.EndDate, Currency = request.Currency}, cancellationToken);
         var incomes = await financeRepository.ReadIncomes(new FinanceFilter(){DateFrom = request.StartDate, DateTo = request.EndDate, Currency = request.Currency}, cancellationToken);
 
-        var result = new Dictionary<DateOnly, IReadOnlyList<Transaction>>();
+        var result = new Dictionary<DateOnly, DayTransactions>();
         
         for (var date = request.StartDate; date <= request.EndDate; date = date.AddDays(1))
         {
@@ -46,12 +52,15 @@ public class GetTransactionsApiHandler(IFinanceRepository financeRepository, ILo
                 checkPositions.Add(income);
             }
 
-            if (shopToOutcomes.Any() || shopToIncomes.Any())
+            if (shopToOutcomes.Count != 0 || shopToIncomes.Count != 0)
             {
-                result[date] = shopToOutcomes
-                    .Select(x => new Transaction { Shop = x.Key, Date = date, Positions = x.Value })
-                    .Concat(shopToIncomes.Select(x => new Transaction { Shop = x.Key, Date = date, Positions = x.Value }))
-                    .ToList();
+                result[date] = new DayTransactions()
+                {
+                    Incomes = shopToIncomes.Select(x => new Transaction
+                        { Shop = x.Key, Date = date, Positions = x.Value }).ToList(),
+                    Outcomes = shopToOutcomes
+                        .Select(x => new Transaction { Shop = x.Key, Date = date, Positions = x.Value }).ToList()
+                };
             }
         }
 
