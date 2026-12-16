@@ -129,7 +129,8 @@ public static class Categories
             Sub("cleanup", "Уборка"),
             Sub("flowers", "Цветы"),
             Sub("renovation", "Ремонт"),
-            Sub("textile", "Текстиль"));
+            Sub("textile", "Текстиль"),
+            Sub("storage", "Хранение"));
 
         public static readonly Category Cancellior = Cat("Cancellior", "Канцтовары");
 
