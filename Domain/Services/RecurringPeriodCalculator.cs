@@ -39,7 +39,7 @@ public static class RecurringPeriodCalculator
                 yield break;
 
             case Schedule.Once:
-                yield return new PeriodRange(today, monthEnd);
+                yield return new PeriodRange(new DateOnly(today.Year, today.Month, 1), monthEnd);
                 yield break;
         }
 
