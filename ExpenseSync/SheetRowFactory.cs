@@ -17,9 +17,9 @@ namespace ExpenseSync
                 IsIncome = isIncome,
                 Date = wrapper.Date,
                 Category = wrapper.Category,
-                Subcategory = wrapper.SubCategory,
-                Shop = wrapper.Shop,
-                Description = wrapper.Description,
+                Subcategory = string.IsNullOrEmpty(wrapper.SubCategory) ? null : wrapper.SubCategory.Trim(),
+                Shop = string.IsNullOrEmpty(wrapper.Shop) ? null : wrapper.Shop.Trim(),
+                Description = string.IsNullOrEmpty(wrapper.Description) ? null : wrapper.Description.Trim(),
                 Amount = wrapper.Amount,
                 Currency = wrapper.Currency
             };

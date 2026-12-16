@@ -51,8 +51,18 @@ public class ExpenseSyncService(
         // Rows to delete: present in destination but removed from source
         var toDelete = destinationExpenses.Where(e => !sourceSet.Contains(e)).ToList();
 
+        foreach (var transfer in toDelete)
+        {
+            logger.LogInformation("Deleting transfer: {Transfer}", Show(transfer));
+        }
+
         // Rows to insert: present in source but not in destination
         var toInsert = sourceExpenses.Where(e => !destinationSet.Contains(e)).ToList();
+        
+        foreach (var transfer in toInsert)
+        {
+            logger.LogInformation("Inserting transfer: {Transfer}", Show(transfer));
+        }
 
         logger.LogInformation("Diff result: {ToInsert} to insert, {ToDelete} to delete", toInsert.Count, toDelete.Count);
 
@@ -71,5 +81,8 @@ public class ExpenseSyncService(
         }
 
         logger.LogInformation("Sync completed: {ToInsert} inserted, {ToDelete} deleted", toInsert.Count, toDelete.Count);
+        
+        static string Show(MoneyTransfer t) =>
+            System.Text.Json.JsonSerializer.Serialize(t);
     }
 }

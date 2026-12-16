@@ -45,9 +45,9 @@ public class IncomeSheetRepository : IMoneyTransferRepository
     // a single record — the bot always saves one income at a time). Now it's batched,
     // like ExpenseSheetRepository — in practice it's called with one element,
     // but the interface is shared for both types of records.
-    public async Task Write(IReadOnlyList<MoneyTransfer> incomes, CancellationToken cancellationToken)
+    public async Task Write(IReadOnlyList<MoneyTransfer> moneyTransfers, CancellationToken cancellationToken)
     {
-        if (incomes.Count == 0) return;
+        if (moneyTransfers.Count == 0) return;
 
         await _semaphore.WaitAsync(TimeSpan.FromMinutes(1), cancellationToken);
         try
@@ -55,9 +55,9 @@ public class IncomeSheetRepository : IMoneyTransferRepository
             int row = await _reader.GetNumberFilledRows(_info.ListName, cancellationToken) + 1;
             cancellationToken.ThrowIfCancellationRequested();
 
-            string range = _reader.BuildRange(_info.ListName, _info.GetFirstExcelColumn(), _info.GetLastExcelColumn(), row, incomes.Count);
+            string range = _reader.BuildRange(_info.ListName, _info.GetFirstExcelColumn(), _info.GetLastExcelColumn(), row, moneyTransfers.Count);
 
-            var excelRowValues = incomes.Select((income, i) => FillExcelRow(income, row + i)).ToList();
+            var excelRowValues = moneyTransfers.Select((income, i) => FillExcelRow(income, row + i)).ToList();
             await _googleService.UpdateSheetAsync(range, excelRowValues, cancellationToken);
         }
         finally

@@ -5,7 +5,7 @@ namespace ExpenseSync.Abstractions;
 public interface IMoneyTransferRepository
 {
     Task<IReadOnlyList<MoneyTransfer>> Read(MoneyTransferSearchOption searchOptions, CancellationToken cancellationToken);
-    Task Write(IReadOnlyList<MoneyTransfer> transfers, CancellationToken cancellationToken);
+    Task Write(IReadOnlyList<MoneyTransfer> moneyTransfers, CancellationToken cancellationToken);
     Task Delete(DateOnly from, DateOnly to, CancellationToken cancellationToken);
 
     /// <summary>

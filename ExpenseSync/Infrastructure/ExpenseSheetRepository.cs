@@ -50,11 +50,11 @@ public class ExpenseSheetRepository : IMoneyTransferRepository
         return resultsByList.Values.SelectMany(m => m).ToList();
     }
 
-    public async Task Write(IReadOnlyList<MoneyTransfer> expenses, CancellationToken cancellationToken)
+    public async Task Write(IReadOnlyList<MoneyTransfer> moneyTransfers, CancellationToken cancellationToken)
     {
-        if (expenses.Count == 0) return;
+        if (moneyTransfers.Count == 0) return;
 
-        if (!_categoryMapping.CategoryToList.TryGetValue(expenses[0].Category, out string listName))
+        if (!_categoryMapping.CategoryToList.TryGetValue(moneyTransfers[0].Category, out string listName))
         {
             listName = _categoryMapping.DefaultCategory;
         }
@@ -83,9 +83,9 @@ public class ExpenseSheetRepository : IMoneyTransferRepository
             int row = await _reader.GetNumberFilledRows(listInfo.ListName, cancellationToken) + 1;
             cancellationToken.ThrowIfCancellationRequested();
 
-            string range = _reader.BuildRange(listInfo.ListName, listInfo.GetFirstExcelColumn(), listInfo.GetLastExcelColumn(), row, expenses.Count);
+            string range = _reader.BuildRange(listInfo.ListName, listInfo.GetFirstExcelColumn(), listInfo.GetLastExcelColumn(), row, moneyTransfers.Count);
 
-            var excelRowValues = FillExcelRows(expenses, listInfo, row);
+            var excelRowValues = FillExcelRows(moneyTransfers, listInfo, row);
 
             await _googleService.UpdateSheetAsync(range, excelRowValues, cancellationToken);
         }

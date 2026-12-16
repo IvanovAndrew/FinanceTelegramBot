@@ -98,9 +98,9 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
         }).ToList();
     }
 
-    public async Task Write(IReadOnlyList<MoneyTransfer> expenses, CancellationToken cancellationToken)
+    public async Task Write(IReadOnlyList<MoneyTransfer> moneyTransfers, CancellationToken cancellationToken)
     {
-        if (expenses.Count == 0)
+        if (moneyTransfers.Count == 0)
             return;
 
         var categories = (await dbClient.From<CategoryDb>().Get(cancellationToken)).Models;
@@ -138,7 +138,7 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
             return currency.Id;
         }
 
-        var rows = expenses.Select(e =>
+        var rows = moneyTransfers.Select(e =>
         {
             var categoryId = ResolveCategoryId(e.Category, e.IsIncome, e.Date);
             return new MoneyTransferDb
@@ -146,8 +146,8 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
                 Date = e.Date,
                 CategoryId = categoryId,
                 SubCategoryId = ResolveSubcategoryId(categoryId, e.Subcategory, e.Date),
-                Shop = string.IsNullOrEmpty(e.Shop)? null : e.Shop,
-                Description = string.IsNullOrEmpty(e.Description)? null : e.Description,
+                Shop = string.IsNullOrEmpty(e.Shop)? null : e.Shop.Trim(),
+                Description = string.IsNullOrEmpty(e.Description)? null : e.Description.Trim(),
                 Amount = e.Amount,
                 CurrencyId = ResolveCurrencyId(e.Currency)
             };
