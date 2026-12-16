@@ -69,8 +69,15 @@ public class ExpenseSyncService(
         // 4. Delete only removed rows
         if (toDelete.Count > 0)
         {
-            await destination.Delete(toDelete, cancellationToken);
-            logger.LogInformation("{Count} records deleted from destination", toDelete.Count);
+            int deleted = await destination.Delete(toDelete, cancellationToken);
+            if (deleted == toDelete.Count)
+            {
+                logger.LogInformation("{Count} records deleted from destination", deleted);
+            }
+            else
+            {
+                logger.LogWarning("{Count} records deleted from destination (expected {ExpectedCount})", deleted, toDelete.Count);
+            }
         }
 
         // 5. Insert only new rows

@@ -95,12 +95,7 @@ public class ExpenseSheetRepository : IMoneyTransferRepository
         }
     }
 
-    public Task Delete(DateOnly from, DateOnly to, CancellationToken cancellationToken)
-    {
-        throw new InvalidOperationException("Delete operation is not supported for Google Sheet");
-    }
-
-    public Task Delete(IReadOnlyList<MoneyTransfer> transfers, CancellationToken cancellationToken)
+    public Task<int> Delete(IReadOnlyList<MoneyTransfer> transfers, CancellationToken cancellationToken)
     {
         throw new InvalidOperationException("Delete operation is not supported for Google Sheet");
     }

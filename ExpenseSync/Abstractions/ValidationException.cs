@@ -36,9 +36,11 @@ public class UnknownSubcategoryException : ValidationException
 public class UnknownCurrencyException : ValidationException
 {
     public string Currency { get; }
+    public DateOnly Date { get; }
 
-    public UnknownCurrencyException(string currency) : base($"Unknown currency '{currency}'")
+    public UnknownCurrencyException(string currency, DateOnly date) : base($"Unknown currency '{currency}' (date={date})")
     {
         Currency = currency;
+        Date = date;
     }
 }

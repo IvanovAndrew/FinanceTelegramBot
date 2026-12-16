@@ -86,6 +86,7 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
 
         return response.Models.Select(m => new MoneyTransfer
         {
+            Id = m.Id,
             IsIncome = categoryById[m.CategoryId].IsIncome,
             Date = m.Date,
             Category = categoryById[m.CategoryId].Name,
@@ -129,12 +130,12 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
             return sub.Id;
         }
 
-        int ResolveCurrencyId(string name)
+        int ResolveCurrencyId(string name, DateOnly date)
         {
             var currency = currencies.FirstOrDefault(c =>
                 string.Equals(c.Name, name, StringComparison.InvariantCultureIgnoreCase));
             if (currency == null)
-                throw new UnknownCurrencyException(name);
+                throw new UnknownCurrencyException(name, date);
             return currency.Id;
         }
 
@@ -149,7 +150,7 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
                 Shop = string.IsNullOrEmpty(e.Shop)? null : e.Shop.Trim(),
                 Description = string.IsNullOrEmpty(e.Description)? null : e.Description.Trim(),
                 Amount = e.Amount,
-                CurrencyId = ResolveCurrencyId(e.Currency)
+                CurrencyId = ResolveCurrencyId(e.Currency, e.Date)
             };
         }).ToList();
 
@@ -164,10 +165,25 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
             .Delete(cancellationToken: cancellationToken);
     }
 
-    public async Task Delete(IReadOnlyList<MoneyTransfer> transfers, CancellationToken cancellationToken)
+    public async Task<int> Delete(IReadOnlyList<MoneyTransfer> transfers, CancellationToken cancellationToken)
     {
         if (transfers.Count == 0)
-            return;
+            return 0;
+        
+        var ids = transfers
+            .Where(x => x.Id != 0)
+            .Select(x => (object)x.Id)
+            .ToList();
+
+        if (ids.Count > 0)
+        {
+            var deleteResult = await dbClient
+                .From<MoneyTransferDb>()
+                .Filter("id", Constants.Operator.In, ids)
+                .Delete(cancellationToken: cancellationToken);
+            
+            return deleteResult.Models.Count;
+        }
 
         var categories = (await dbClient.From<CategoryDb>().Get(cancellationToken)).Models;
         var subcategories = (await dbClient.From<SubcategoryDb>().Get(cancellationToken)).Models;
@@ -193,12 +209,12 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
             return sub.Id;
         }
 
-        int ResolveCurrencyId(string name)
+        int ResolveCurrencyId(string name, DateOnly date)
         {
             var currency = currencies.FirstOrDefault(c =>
                 string.Equals(c.Name, name, StringComparison.InvariantCultureIgnoreCase));
             if (currency == null)
-                throw new UnknownCurrencyException(name);
+                throw new UnknownCurrencyException(name, date);
             return currency.Id;
         }
 
@@ -215,10 +231,11 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
                 Shop = string.IsNullOrEmpty(t.Shop) ? null : t.Shop,
                 Description = string.IsNullOrEmpty(t.Description) ? null : t.Description,
                 Amount = t.Amount,
-                CurrencyId = ResolveCurrencyId(t.Currency)
+                CurrencyId = ResolveCurrencyId(t.Currency, t.Date)
             };
         }).Distinct().ToList();
 
+        int actuallyDeleted = 0;
         // Delete each unique row by matching all business fields
         foreach (var row in dbRows)
         {
@@ -245,7 +262,10 @@ public class SupabaseRepository(SupabaseClient dbClient, ILogger<SupabaseReposit
             else
                 query = query.Filter("description", Constants.Operator.Is, "null");
 
-            await query.Delete(cancellationToken: cancellationToken);
+            var deleteResponse = await query.Delete(cancellationToken: cancellationToken);
+            actuallyDeleted += deleteResponse.Models.Count;
         }
+        
+        return actuallyDeleted;
     }
 }
