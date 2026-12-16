@@ -63,7 +63,7 @@ public static class Categories
         public static readonly Category Hygiene = Cat(
             "Hygiene",
             "Гигиена", null,
-            Sub("personalcate", "Уход"),
+            Sub("personalcare", "Уход"),
             Sub("wc", "Туалет"),
             Sub("haircut", "Стрижка"),
             Sub("dentalprophylaxis", "Чистка зубов"),

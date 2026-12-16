@@ -6,12 +6,24 @@
           "Nail Care"
         ]
       },
+      "Cancellior": {
+        "other": [
+          "Folders",
+          "Pens",
+          "Staplers, brackets"
+        ]
+      },
       "ClothesAndShoes": {
         "clothes": [
           "Hangers",
           "Linens",
           "Pillows",
           "Women's tights"
+        ]
+      },
+      "Devices": {
+        "battery": [
+          "Batteries"
         ]
       },
       "Food": {
@@ -34,11 +46,11 @@
           "Ice cream Sandwich"
         ],
         "products": [
-          "Batter",
           "Beans",
           "Beef",
           "Breadcrumbs",
           "Buckwheat",
+          "Butter",
           "Canned fish",
           "Canned meat",
           "Cheese product",
@@ -51,6 +63,7 @@
           "Diet bread",
           "Drinks",
           "Drinking water",
+          "Drinking yogurt",
           "Dry soap",
           "Dumplings, khinkali",
           "Eggs 10pcs",
@@ -117,10 +130,12 @@
         "snacks": [
           "Ayran",
           "Baklava, dry cake and muffine",
+          "Bars",
           "Caffeinated carbonated drinks",
           "Cakes",
           "Candy dragee",
           "Candy jelly",
+          "Candy sets",
           "Candy sets with filling",
           "Canned fruits",
           "Carbonated drinks",
@@ -158,9 +173,9 @@
           "Okroshka",
           "Popcorn",
           "Potato chips",
-          "Sandviches",
           "Salted corn",
           "Salted sticks",
+          "Sandviches",
           "Seasonings",
           "Sets of cakes",
           "Snacks",
@@ -174,7 +189,7 @@
         ]
       },
       "ForHouse": {
-        "forkitchen": [
+        "kitchen": [
           "Casseroles",
           "Cutting boards",
           "Forks",
@@ -191,7 +206,7 @@
           "Sponge Patisserie",
           "Sponges and scrapers"
         ],
-        "forwashing": [
+        "washing": [
           "Capsules",
           "Drying goods",
           "Gloves",
@@ -200,35 +215,30 @@
           "Rags"
         ],
         "fordevices": [
-          "Batteries",
           "Bulbs"
         ],
-        "fortoilet": [
+        "toilet": [
           "Bath supplies",
           "Bath towel",
           "Toilet paper"
         ],
-        "forcleanup": [
+        "cleanup": [
           "Baby wet wipes",
-          "Glass cleansers",
-          "Napkins",
-          "Pocket napkins",
-          "Simple napkins"
-        ],
-        "cancellior": [
-          "Folders",
-          "Pens",
-          "Staplers, brackets"
-        ],
-        "forcoziness": [
-          "Candles and cake decorations",
-          "Magnets"
-        ],
-        "packages": [
           "Bag-packages",
           "Baskets and garbage bags",
           "Gift bags",
-          "Plastic packets"
+          "Glass cleansers",
+          "Napkins",
+          "Plastic packets",
+          "Pocket napkins",
+          "Simple napkins"
+        ],
+        "coziness": [
+          "Candles and cake decorations",
+          "Magnets"
+        ],
+        "storage": [
+          "Containers and cans"
         ],
         "renovation": [
           "Glue, duct tape and scotch tape"
@@ -257,13 +267,21 @@
           "Wet dog food"
         ]
       }
+      
     }
   },
   "Gtin": {
     "Categories": {
+      "Beauty": {
+        "cosmetics": [
+          "03600524196875"
+        ]
+      },
       "ClothesAndShoes": {
         "clothes": [
+          "04606068329433",
           "04620703470014",
+          "04630505242818",
           "04680456168972",
           "08052663407384",
           "08052663408800",
@@ -276,14 +294,19 @@
         "alcohol": [
           "04014086087172",
           "04600682042358",
+          "04600682059240",
           "04601501461978",
           "04607004012990",
           "04610139208510",
           "04627110025240",
           "04640033503459",
-          "04640200464545"
+          "04640200464545",
+          "04660077165680"
         ], 
         "icecream": [
+          "04602290001635",
+          "04604926002580",
+          "04605922003465",
           "04620032655021",
           "04620032655069"
         ],
@@ -292,10 +315,16 @@
           "04600605029534",
           "04600605033470",
           "04600742013274",
+          "04601075391282",
+          "04601075391305",
+          "04601075391312",
           "04601075393132",
+          "04601075393347",
+          "04601075393415",
           "04601075393552",
           "04601662006162",
           "04601662006315",
+          "04601959006288",
           "04602014010929",
           "04602547000046",
           "04602547000091",
@@ -306,25 +335,41 @@
           "04605035006964",
           "04605490000675",
           "04606068023010",
+          "04606068249434",
+          "04606068251550",
+          "04606068448134",
           "04606068519643",
+          "04606068256234",
           "04606068573409",
           "04606791016815",
           "04607009693729",
           "04607017093894",
+          "04607017094020",
           "04607018771647",
           "04607053226003",
           "04607053226058",
+          "04607054321400",
           "04607054321417",
           "04607065715113",
           "04607931608327",
+          "04610454640422",
+          "04630055873579",
+          "04640001732584",
+          "04640001735264",
           "04640174750118",
           "04640174750729",
           "04640213810230",
+          "04644442052034",
           "04650100421272",
+          "04650104810423",
           "04660253290113",
+          "04680012920112",
+          "04680012927067",
+          "04680726203075",
           "04690228112058",
           "04690228112072",
           "04810093015654",
+          "04810319010791",
           "04810319018568",
           "04810904001036",
           "04811465002890",
@@ -334,24 +379,37 @@
           "04600493559007",
           "04600493860103",
           "04602014021772",
+          "04603552010716",
+          "04606068859527",
+          "04606779203503",
+          "04606779608308",
           "04606779910708",
+          "04607009693873",
           "04607065607999",
           "04620032654604",
           "04640001734236",
           "04640213810193",
+          "04670149302110",
           "04682237250999",
           "04690388121471",
           "04690388122492",
           "04810093016316",
+          "04810093016347",
           "06958116557267"
         ]
       },
       "ForHouse": {
-        "forcleanup":[
+        "cleanup":[
           "04606068007652",
           "04606068021443",
           "04620174801799"
-        ] 
+        ],
+        "coziness": [
+          "04640221713042"
+        ],
+        "kitchen": [
+          "04606068592752"
+        ]
       },
       "Health": {
         "pills": [
@@ -362,11 +420,19 @@
           "04601969012637",
           "04607045191883",
           "04607085319964",
+          "04610044667266",
           "04650069651710",
           "05702150151339",
           "05997001301883",
+          "08000036003930",
           "08904091143818",
+          "08906046112177",
           "18901148227337"
+        ]
+      },
+      "Hobby": {
+        "painting": [
+          "04670605066587"
         ]
       },
       "Hygiene": {
@@ -374,6 +440,11 @@
           "04600697101934",
           "04606068709242",
           "08714100917633"
+        ]
+      },
+      "Pets": {
+        "drugs": [
+          "05420036927594"
         ]
       },
       "Stray": {
