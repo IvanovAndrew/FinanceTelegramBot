@@ -28,7 +28,7 @@ public class GetTransactionsApiHandler(IFinanceRepository financeRepository, ILo
             {
                 if (outcome.Date != date) continue;
 
-                var shop = outcome.Shop ?? Shop.Create(outcome.Category.Name);
+                var shop = outcome.Shop ?? Shop.Create(outcome.Description ?? outcome.Category.Name);
                 if (!shopToOutcomes.TryGetValue(shop, out var checkPositions))
                 {
                     checkPositions = new List<Outcome>();
@@ -42,7 +42,7 @@ public class GetTransactionsApiHandler(IFinanceRepository financeRepository, ILo
             {
                 if (income.Date != date) continue;
 
-                var shop = income.Shop ?? Shop.Create(income.Category.Name);
+                var shop = income.Shop ?? Shop.Create(income.Description ?? income.Category.Name);
                 if (!shopToIncomes.TryGetValue(shop, out var checkPositions))
                 {
                     checkPositions = new List<Income>();

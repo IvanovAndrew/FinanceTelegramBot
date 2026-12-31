@@ -2,7 +2,7 @@
 
 public static class FinanceCalculator
 {
-    public static Money Sum(IEnumerable<IMoneyTransfer> transfers, Currency currency, MonthRange range)
+    public static Money Sum(IEnumerable<IMoneyTransfer> transfers, Currency currency, IDateRange range)
     {
         Money sum = new Money() { Amount = 0, Currency = currency?? transfers.First().Amount.Currency };
 

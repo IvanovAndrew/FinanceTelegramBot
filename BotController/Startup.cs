@@ -70,6 +70,10 @@ namespace TelegramBot
             services.Configure<SalarySettings>(configuration.GetSection("SalarySettings"));
             services.AddSingleton<ISalaryDayService, SalaryDayService>();
             services.AddSingleton<ISalaryScheduleProvider, SalaryScheduleProvider>();
+            services.Configure<List<PeriodAnchorSetting>>(configuration.GetSection("PeriodAnchors"));
+            services.AddSingleton<IPeriodAnchorProvider, PeriodAnchorProvider>();
+            services.AddSingleton<IWorkingDayCalendar, WorkingDayCalendar>();
+            services.AddSingleton<IAccountingPeriodCalendar, AccountingPeriodCalendar>();
             services.AddSingleton<ISpendingDayPolicy, SpendingDayPolicy>();
             services.AddScoped<IFinancialPeriodDataService, FinancialPeriodDataService>();
             services.AddScoped<IDailyBudgetService, DailyBudgetService>();

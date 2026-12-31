@@ -14,19 +14,30 @@ public class AnalyticsController(IMediator mediator, ILogger<AnalyticsController
     private readonly ILogger _logger = logger;
 
     [HttpGet("overview")]
-    public async Task<OverviewDTO> Overview([FromQuery] string currency, [FromQuery] DateOnly start, CancellationToken cancellationToken)
+    public async Task<OverviewDTO> Overview([FromQuery] string currency, [FromQuery] DateOnly? periodStart, CancellationToken cancellationToken)
     {
-        _logger.LogInformation("Fetching summary for {Currency} starting from {Start}", currency, start);
+        _logger.LogInformation("Fetching summary for {Currency} for the period of {PeriodStart}", currency, periodStart);
         
         var overview = await mediator.Send(new GetOverviewApiCommand()
         {
             Currency = Currency.Parse(currency),
-            StartDate = YearMonth.From(start)
+            PeriodDate = periodStart
         }, cancellationToken);
+
+        var accounting = overview.Accounting;
 
         return new OverviewDTO()
         {
-            Period = new PeriodDTO(){Start = overview.Period.Start, End = overview.Period.End, DaysRemaining = overview.Period.DaysRemaining },
+            Period = new PeriodDTO()
+            {
+                Start = overview.Period.Start,
+                End = overview.Period.End,
+                DaysRemaining = accounting is { IsCurrent: false } ? 0 : overview.Period.DaysRemaining,
+                PeriodStart = accounting?.Start ?? overview.Period.Start,
+                PeriodEnd = accounting?.End ?? overview.Period.End,
+                IsCurrent = accounting?.IsCurrent ?? true,
+                PaymentOverdue = accounting?.PaymentOverdue ?? false,
+            },
             Balance = MoneyMapper.ToDto(overview.Balance),
             Expenses = MoneyMapper.ToDto(overview.Expenses),
             Income = MoneyMapper.ToDto(overview.Income),
@@ -41,6 +52,26 @@ public class AnalyticsController(IMediator mediator, ILogger<AnalyticsController
         };
     }
     
+    [HttpGet("periods")]
+    public async Task<List<AccountingPeriodDTO>> GetPeriods([FromQuery] string currency, [FromQuery] int count = 12, CancellationToken cancellationToken = default)
+    {
+        _logger.LogInformation("Fetching {Count} salary periods in {Currency}", count, currency);
+
+        var periods = await mediator.Send(new GetAccountingPeriodsApiCommand
+        {
+            Currency = Currency.Parse(currency),
+            Count = count
+        }, cancellationToken);
+
+        return periods.Select(p => new AccountingPeriodDTO
+        {
+            Start = p.Start,
+            End = p.End,
+            IsCurrent = p.IsCurrent,
+            PaymentOverdue = p.PaymentOverdue
+        }).ToList();
+    }
+
     [HttpGet("history/monthly")]
     public async Task<SpendingHistoryDTO> GetMonthlyAnalytics([FromQuery] string currency, [FromQuery] DateOnly start, CancellationToken cancellationToken)
     {

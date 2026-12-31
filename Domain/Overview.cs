@@ -10,7 +10,8 @@ public sealed record Overview(
     Money Balance,
     ObligationsSummary Obligations,
     DailyBudget Budget,
-    FinancialForecast Forecast);
+    FinancialForecast Forecast,
+    AccountingPeriod? Accounting = null);
     
     
 public sealed record ObligationsSummary(

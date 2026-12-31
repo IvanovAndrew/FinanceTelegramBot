@@ -1,6 +1,6 @@
 namespace Domain;
 
-public record MonthRange
+public record MonthRange : IDateRange
 {
     public YearMonth From { get; init; }
     public YearMonth To { get; init; } = new YearMonth(2099, 12);

@@ -9,11 +9,21 @@ public class FinanceStatisticsService
         YearMonth monthFrom,
         FinancialPeriod period,
         Money obligationsRemaining)
+        => CalculateMoneyPerDay(income, outcomes, savings, monthFrom.ToDateOnly(), period, obligationsRemaining);
+
+    /// <summary>Spending is counted from an exact day, e.g. the start of a salary period.</summary>
+    public DailyBudget CalculateMoneyPerDay(
+        Money income,
+        IEnumerable<Outcome> outcomes,
+        IEnumerable<Outcome> savings,
+        DateOnly from,
+        FinancialPeriod period,
+        Money obligationsRemaining)
     {
         var zero = Money.Zero(income.Currency);
 
-        var spentSoFar = SumOutcomes(outcomes, monthFrom, zero);
-        var savedSoFar = SumOutcomes(savings, monthFrom, zero);
+        var spentSoFar = SumOutcomes(outcomes, from, zero);
+        var savedSoFar = SumOutcomes(savings, from, zero);
 
         var moneyLeft = income
                         - spentSoFar
@@ -32,10 +42,10 @@ public class FinanceStatisticsService
         return new DailyBudget(dailyMoney, todayOutcome);
     }
 
-    private static Money SumOutcomes(IEnumerable<Outcome> outcomes, YearMonth monthFrom, Money zero)
+    private static Money SumOutcomes(IEnumerable<Outcome> outcomes, DateOnly from, Money zero)
     {
         return outcomes
-            .Where(o => monthFrom.ToDateOnly() <= o.Date)
+            .Where(o => from <= o.Date)
             .Select(o => o.Amount)
             .Aggregate(zero, (a, b) => a + b);
     }
